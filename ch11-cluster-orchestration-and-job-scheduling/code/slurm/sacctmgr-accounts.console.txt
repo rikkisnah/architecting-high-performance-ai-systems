@@ -1,0 +1,11 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Sharing the cluster: quotas, fair share, and preemption" > "Fair share for each kind of work"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+
+$ sacctmgr -i add account pretrain    Fairshare=50
+$ sacctmgr -i add account posttrain   Fairshare=30
+$ sacctmgr -i add account experiments Fairshare=20
+$ sacctmgr -i add account batch-infer Fairshare=1
+$ sacctmgr -i add user alice Account=pretrain,experiments \
+    DefaultAccount=experiments

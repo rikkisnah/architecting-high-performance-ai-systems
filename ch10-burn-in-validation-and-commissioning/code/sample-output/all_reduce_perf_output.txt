@@ -1,0 +1,12 @@
+# Chapter 10, "Burn-in, Validation, and Commissioning"
+# Section: Checking the fabric with RDMA and NCCL tests (Reading algbw and busbw)
+# Two-node all_reduce_perf result with a size sweep (-b 8M -e 8G -f 2), trimmed
+# to four rows. With 16 ranks, busbw = algbw x 2(16 - 1) / 16 = algbw x 1.875.
+# Illustrative sample from the chapter. The layout is the point: the values are
+# representative, not measured on a particular cluster.
+
+#       size    count  type  redop  time(us)  algbw(GB/s)  busbw(GB/s)  #wrong
+     8388608    2097152 float   sum    279.6      30.00       56.25      0
+   134217728   33554432 float   sum    894.8     150.00      281.25      0
+  1073741824  268435456 float   sum   5506.4     195.00      365.63      0
+  8589934592 2147483648 float   sum  43493.0     197.50      370.31      0

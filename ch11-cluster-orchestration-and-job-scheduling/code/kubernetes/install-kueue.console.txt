@@ -1,0 +1,8 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Kubernetes and the GPU operators" > "One batch scheduler per pool"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+# Note: Keeps the chapter's <version> placeholder.
+
+$ kubectl apply --server-side -f https://github.com/kubernetes-sigs/\
+kueue/releases/download/v<version>/manifests.yaml

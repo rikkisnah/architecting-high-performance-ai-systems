@@ -1,0 +1,8 @@
+# Chapter 3, GPU Architecture Through a Systems Lens
+# Section: Extracting performance from a GPU > Watching the ridge point move
+# Output of 06_ridge_point_bench.py followed by 07_ridge_point_report.py.
+# Captured on a GeForce GTX 1650. Everything after the blank line is exactly as printed in the chapter.
+
+T=    1    1135.6 us     0.12 TFLOP/s   118.2 GB/s     1.0 FLOP/byte
+T=  256   23812.8 us     1.44 TFLOP/s     6.0 GB/s   240.9 FLOP/byte
+T= 4096  373982.5 us     1.47 TFLOP/s     0.7 GB/s  2048.0 FLOP/byte

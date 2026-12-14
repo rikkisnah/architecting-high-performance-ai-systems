@@ -1,0 +1,6 @@
+# torch 2.14.1+cu130, GPU: NVIDIA GeForce GTX 1650 (sm_75); cudnn-frontend 1.32.2 via PYTHONPATH (stderr warnings dropped)
+cudnn-frontend 1.32.2 backend 92400
+fused plan: eng31_k2=15_k6=3_k13=1_k14=0_k22=0
+fused kernels: (1, ['sm75_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f32_'])
+max |fused - torch| = 0.03125
+unfused kernels: (3, ['sm75_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f32_', 'void at::native::elementwise_kernel<128, 4, at::native::gpu_', 'void at::native::vectorized_elementwise_kernel<4, at::native'])

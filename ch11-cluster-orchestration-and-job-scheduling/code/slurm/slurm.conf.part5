@@ -1,0 +1,17 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Sharing the cluster: quotas, fair share, and preemption" > "Fair share for each kind of work"
+# Note: Fragment: one of five parts of the same slurm.conf.
+
+# /etc/slurm/slurm.conf (part 5)
+PriorityType=priority/multifactor
+PriorityDecayHalfLife=7-0
+PriorityWeightQOS=100000
+PriorityWeightFairshare=10000
+PriorityWeightAge=1000
+AccountingStorageEnforce=associations,limits,qos
+PreemptType=preempt/qos
+PreemptMode=REQUEUE
+# append to the partition lines from part 2:
+#   hgx, debug: TRESBillingWeights="GRES/gpu=2.0"
+#   nvl:        TRESBillingWeights="GRES/gpu=2.5"
+#   infer:      TRESBillingWeights="GRES/gpu=1.0"

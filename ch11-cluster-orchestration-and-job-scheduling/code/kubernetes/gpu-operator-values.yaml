@@ -1,0 +1,16 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Kubernetes and the GPU operators" > "Installing the operators"
+
+# gpu-operator-values.yaml
+driver:
+  enabled: false            # the driver is in the OS image
+mig:
+  strategy: mixed           # one resource name per MIG size
+daemonsets:
+  tolerations:              # run on every GPU node, in any pool
+  - key: nvidia.com/gpu
+    operator: Exists
+    effect: NoSchedule
+  - key: workload
+    operator: Exists
+    effect: NoSchedule

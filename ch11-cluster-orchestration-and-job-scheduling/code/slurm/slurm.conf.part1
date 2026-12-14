@@ -1,0 +1,28 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Slurm for GPU clusters" > "Describing GPUs to Slurm"
+# Note: Fragment: one of five parts of the same slurm.conf; not a complete file on its own.
+
+# /etc/slurm/slurm.conf (part 1)
+ClusterName=gpucluster
+SlurmctldHost=ctl-01
+SlurmctldParameters=enable_configless
+
+# Schedule GPUs, cores, and memory as separate resources
+SelectType=select/cons_tres
+SelectTypeParameters=CR_Core_Memory
+GresTypes=gpu
+AccountingStorageType=accounting_storage/slurmdbd
+AccountingStorageTRES=gres/gpu
+
+# Confine each job with cgroups (see cgroup.conf)
+ProctrackType=proctrack/cgroup
+TaskPlugin=task/cgroup,task/affinity
+
+# Nodes: one block per hardware type, values from slurmd -C
+NodeName=DEFAULT Sockets=2 CoresPerSocket=56 ThreadsPerCore=2
+NodeName=hgx-[001-064] RealMemory=2000000 Gres=gpu:b200:8
+NodeName=h100-[001-008] RealMemory=2000000 Gres=gpu:h100:8
+NodeName=DEFAULT Sockets=2 CoresPerSocket=72 ThreadsPerCore=1
+NodeName=nvl-[001-072] RealMemory=880000 Gres=gpu:gb200:4
+NodeName=DEFAULT Sockets=2 CoresPerSocket=64 ThreadsPerCore=2
+NodeName=mi300x-[001-008] RealMemory=2300000 Gres=gpu:mi300x:8

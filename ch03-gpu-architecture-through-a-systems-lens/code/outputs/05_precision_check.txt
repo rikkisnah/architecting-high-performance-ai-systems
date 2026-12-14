@@ -1,0 +1,7 @@
+# Chapter 3, GPU Architecture Through a Systems Lens
+# Section: Extracting performance from a GPU > Using precision as a lever on every stage
+# Output of 05_precision_check.py.
+# Captured on a GeForce GTX 1650. Everything after the blank line is exactly as printed in the chapter.
+
+torch.bfloat16  rel_err=2.88e-03  max_abs_err=1.310  limit=1e-02
+torch.float16   rel_err=3.60e-04  max_abs_err=0.163  limit=1e-03

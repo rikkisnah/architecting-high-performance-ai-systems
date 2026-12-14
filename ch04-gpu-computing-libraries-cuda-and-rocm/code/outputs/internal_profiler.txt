@@ -1,0 +1,16 @@
+# torch 2.14.1+cu130, GPU: NVIDIA GeForce GTX 1650 (sm_75); columns trimmed to Name, Self CPU, Self CUDA, Self CUDA %, # of Calls (values unchanged)
+------------------------------------------------  ------------------------  ------------
+                                            Name      Self CPU   Self CUDA   Self CUDA % 
+------------------------------------------------  ------------------------  ------------
+                                        aten::mm     665.476us    27.602ms        53.90%
+                                         forward       0.000us    17.236ms        33.66%
+                                     aten::addmm     335.355us    17.170ms        33.53%
+    volta_fp16_s884gemm_fp16_128x256_ldg8_f2f_nt       0.000us    15.631ms        30.52%
+               volta_s884gemm_fp16_64x64_ldg8_tn       0.000us    12.392ms        24.20%
+      volta_fp16_s884gemm_fp16_64x64_ldg8_f2f_nn       0.000us    11.972ms        23.38%
+                             aten::_foreach_add_      83.836us     6.263ms        12.23%
+void at::native::(anonymous namespace)::multi...       0.000us     6.263ms        12.23%
+------------------------------------------------  ------------------------  ------------
+Self CPU time total: 63.098ms
+Self CUDA time total: 51.209ms
+

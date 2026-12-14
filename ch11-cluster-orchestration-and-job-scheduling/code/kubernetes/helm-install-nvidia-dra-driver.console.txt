@@ -1,0 +1,12 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Kubernetes and the GPU operators" > "Device plugins and DRA"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+# Note: Keeps the chapter's <version> placeholder.
+
+$ helm install dra-driver-nvidia-gpu \
+    oci://registry.k8s.io/dra-driver-nvidia/charts/dra-driver-nvidia-gpu \
+    --namespace nvidia-dra-driver-gpu --create-namespace \
+    --version <version> --set resources.gpus.enabled=false \
+    --set-json 'kubeletPlugin.tolerations=[{"key":"workload",
+      "operator":"Exists","effect":"NoSchedule"}]'

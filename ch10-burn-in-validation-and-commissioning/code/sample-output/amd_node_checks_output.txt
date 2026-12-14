@@ -1,0 +1,16 @@
+# Chapter 10, "Burn-in, Validation, and Commissioning"
+# Section: Checking every node (RVS and AGFHC on AMD)
+# Abridged output of the idle read and the ECC counters on a healthy idle GPU.
+# Illustrative sample from the chapter. The layout is the point: the values are
+# representative, not measured on a particular cluster.
+
+$ amd-smi monitor -putm
+GPU  POWER  GPU_T  MEM_T  GFX_CLK  GFX%  MEM%
+0    142 W  41 C   38 C   132 MHz  0 %   0 %
+
+$ amd-smi metric -e
+GPU: 0
+    ECC:
+        TOTAL_CORRECTABLE_COUNT: 0
+        TOTAL_UNCORRECTABLE_COUNT: 0
+        TOTAL_DEFERRED_COUNT: 0

@@ -1,0 +1,15 @@
+# Chapter 10, "Burn-in, Validation, and Commissioning"
+# Section: Planning a burn-in campaign (Testing in layers, from the inside out)
+# Health readings and port counters for one leaf switch, before and after a phase.
+# Commands and field names differ by switch vendor and operating system.
+# Illustrative sample from the chapter. The layout is the point: the values are
+# representative, not measured on a particular cluster.
+
+leaf03  firmware   25.02.2018 (expected 25.02.2018)   PASS
+leaf03  fans       6 of 6 ok, 9100 to 9400 rpm at full load
+leaf03  psu        2 of 2 ok, 1.1 kW draw
+leaf03  asic_temp  71 C at full load (48 C idle), limit 105 C
+leaf03  ports      64 of 64 up at 400G
+port  rx_err_before  rx_err_after  discards_before  discards_after
+p07   0              0             0                0
+p19   0              312           0                4180            <-- investigate

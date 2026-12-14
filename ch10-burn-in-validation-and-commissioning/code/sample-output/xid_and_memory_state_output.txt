@@ -1,0 +1,13 @@
+# Chapter 10, "Burn-in, Validation, and Commissioning"
+# Section: Checking every node (DCGM on NVIDIA: Reading the driver's error log)
+# What xid_and_memory_state.sh might print after a stress run in which one GPU
+# logged a row remapping event (Xid 63).
+# Illustrative sample from the chapter. The layout is the point: the values are
+# representative, not measured on a particular cluster.
+
+[Tue Nov 10 02:14:07 2026] NVRM: GPU at PCI:0000:8a:00: GPU-3f1e0c52
+[Tue Nov 10 02:14:07 2026] NVRM: Xid (PCI:0000:8a:00): 63, Row Remapper: New row marked for remapping, reset gpu to activate
+
+gpu_uuid, remapped_rows.correctable, remapped_rows.uncorrectable, remapped_rows.pending, remapped_rows.failure
+GPU-9a77d1e4, 0, 0, No, No
+GPU-3f1e0c52, 1, 0, Yes, No

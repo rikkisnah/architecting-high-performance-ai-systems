@@ -1,0 +1,17 @@
+# torch 2.14.1+cu130, triton 3.8.0, GPU NVIDIA GeForce GTX 1650 (sm_75)
+$ python graph_break_demo.py
+--- data-dependent if ---
+graphs: 2, graph breaks: 1
+reason: generic_jump TensorVariable()
+   at : if x.sum() > 0:  # Python needs a concrete bool -> Dynamo must stop tracing
+--- torch.where ---
+graphs: 1, graph breaks: 0
+fixed version matches eager
+
+$ TORCH_LOGS=graph_breaks python graph_break_demo.py   # first lines, log prefix stripped
+Graph break in user code at graph_break_demo.py:17
+Graph Break Reason: Data-dependent branching
+  Explanation: Detected data-dependent branching (e.g. `if my_tensor.sum() > 0:`). Dynamo does not support tracing dynamic control flow.
+  Hint: For the common pattern `if tensor_cond: x = transform(x)` (e.g. clamping inf/nan values), consider making the code branchless by always applying the transform. Operations like torch.clamp, torch.nan_to_num, and t
+  Hint: This graph break is fundamental - it is unlikely that Dynamo will ever be able to trace through your code. Consider finding a workaround.
+  Hint: Use `torch.cond` to express dynamic control flow.

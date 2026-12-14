@@ -1,0 +1,14 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Sharing the cluster: quotas, fair share, and preemption" > "Measuring whether the policy works"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+# Note: Includes the sample output printed in the chapter.
+
+$ ./largest_free.sh
+pool  domain nodes  GPUs
+hgx   su1        6    48
+hgx   su2        3    24
+nvl   rack1      2     8
+nvl   rack2      4    16
+nvl   rack3      0     0
+nvl   rack4      0     0

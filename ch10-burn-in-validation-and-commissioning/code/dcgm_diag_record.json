@@ -1,0 +1,18 @@
+{
+  "DCGM GPU Diagnostic": {
+    "test_categories": [
+      {
+        "category": "Hardware",
+        "tests": [
+          {"name": "memory", "results": [
+            {"gpu_id": "0", "status": "Pass"},
+            {"gpu_id": "7", "status": "Pass"}]},
+          {"name": "diagnostic", "results": [
+            {"gpu_id": "0", "status": "Pass"},
+            {"gpu_id": "7", "status": "Fail",
+             "warnings": [{"warning": "GPU 7 had thermal violations during the test"}]}]}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Sharing the cluster: quotas, fair share, and preemption" > "The same policy in Kueue and Volcano"
+# Note: Fragment: one line of an existing scheduler configuration.
+
+# ConfigMap volcano-system/volcano-scheduler-configmap,
+# key volcano-scheduler.conf: keep the tiers, extend the actions
+actions: "enqueue, allocate, backfill, reclaim"

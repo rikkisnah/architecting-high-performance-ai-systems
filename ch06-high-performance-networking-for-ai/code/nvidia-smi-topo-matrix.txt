@@ -1,0 +1,11 @@
+# Chapter 6 (Part 6A), "High-Performance Networking for AI"
+# Section: "How GPUs reach each other's memory" > "GPUDirect RDMA: taking host memory out of the data path"
+# Example matrix that the chapter shows for the command: nvidia-smi topo -m
+# Note: this is the chapter's illustrative output, not a script. Columns are
+# aligned here with spaces for readability.
+
+      GPU0  GPU1  NIC0  NIC1
+GPU0  X     NV18  PIX   NODE
+GPU1  NV18  X     NODE  PIX
+NIC0  PIX   NODE  X     NODE
+NIC1  NODE  PIX   NODE  X

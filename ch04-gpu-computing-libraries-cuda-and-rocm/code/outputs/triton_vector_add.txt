@@ -1,0 +1,11 @@
+# torch 2.14.1+cu130, triton 3.8.0, GPU NVIDIA GeForce GTX 1650 (sm_75)
+grid=(16384,) BLOCK=1024 num_warps=4
+max abs error vs torch: 0.0 allclose: True
+triton: 1.274 ms  158.1 GB/s
+torch : 1.258 ms  160.1 GB/s
+asm keys: ['cubin', 'llir', 'ptx', 'source', 'ttgir', 'ttir']
+ttir ops:
+     tt.func public @add_kernel(%x_ptr: !tt.ptr<f32> {tt.divisibility = 16 : i32}
+       %offsets = tt.get_program_id x : i32
+       %offsets_1 = tt.make_range {end = 1024 : i32, start = 0 : i32} : tensor<1024xi32>
+ptx: ['.target sm_75', '.visible .entry add_kernel(']

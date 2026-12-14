@@ -1,0 +1,9 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Gang scheduling and topology-aware placement" > "Placing the job with Slurm"
+# Note: Fragment: one of five parts of the same slurm.conf.
+
+# /etc/slurm/slurm.conf (part 4)
+SwitchType=switch/nvidia_imex
+# replaces the SchedulerParameters line from part 3
+SchedulerParameters=nohold_on_prolog_fail,max_switch_wait=7200
+# and on the nvl partition line from part 2: Topology=nvl-blocks

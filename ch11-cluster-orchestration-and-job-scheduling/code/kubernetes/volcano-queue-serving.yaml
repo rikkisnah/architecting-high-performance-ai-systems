@@ -1,0 +1,10 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Kubernetes and the GPU operators" > "One batch scheduler per pool"
+
+apiVersion: scheduling.volcano.sh/v1beta1
+kind: Queue
+metadata:
+  name: serving
+spec:
+  weight: 1
+  reclaimable: false      # never evict serving pods to lend capacity

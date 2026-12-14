@@ -1,0 +1,6 @@
+# Chapter 10, "Burn-in, Validation, and Commissioning"
+# Section: Checking the fabric with RDMA and NCCL tests (Verifying a rack-scale fabric)
+# What a healthy local IMEX daemon answers, as the chapter shows it.
+
+$ nvidia-imex-ctl -q
+READY

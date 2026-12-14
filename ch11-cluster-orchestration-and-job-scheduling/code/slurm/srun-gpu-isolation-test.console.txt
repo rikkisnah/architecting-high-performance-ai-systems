@@ -1,0 +1,9 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Slurm for GPU clusters" > "Keeping each job on its own GPUs"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+# Note: Includes the sample output printed in the chapter.
+
+$ srun -p debug --gpus=2 nvidia-smi -L
+GPU 0: NVIDIA B200 (UUID: GPU-5d3e9c1a-...)
+GPU 1: NVIDIA B200 (UUID: GPU-91c2f07b-...)

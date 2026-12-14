@@ -1,0 +1,22 @@
+# Chapter 10, "Burn-in, Validation, and Commissioning"
+# Section: Planning a burn-in campaign (Freezing the configuration first)
+# Output of a site-specific golden settings comparison on a healthy node and on a
+# node that has drifted. golden_check stands for a short script of your own: it
+# is not a tool that ships with this repository.
+# Illustrative sample from the chapter. The layout is the point: the values are
+# representative, not measured on a particular cluster.
+
+$ golden_check --node node01 --profile hgx-h100-8gpu
+node01  gpu_count     8 of 8                          PASS
+node01  driver        550.127.08 (expected 550.127.08)  PASS
+node01  pcie          Gen5 x16 on 8 of 8 GPUs         PASS
+node01  nvlink        18 of 18 links active, 8 of 8 GPUs  PASS
+node01  nic_firmware  28.39.1002 (expected 28.39.1002)  PASS
+node01  RESULT: PASS, stress tests may start
+
+$ golden_check --node node07 --profile hgx-h100-8gpu
+node07  gpu_count     8 of 8                          PASS
+node07  driver        550.127.08 (expected 550.127.08)  PASS
+node07  pcie          Gen5 x8 on GPU 5 (expected x16)   FAIL
+node07  nic_firmware  28.36.1010 (expected 28.39.1002)  FAIL
+node07  RESULT: FAIL, 2 mismatches, stress tests blocked

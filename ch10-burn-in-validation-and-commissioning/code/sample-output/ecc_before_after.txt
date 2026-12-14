@@ -1,0 +1,10 @@
+# Chapter 10, "Burn-in, Validation, and Commissioning"
+# Section: Planning a burn-in campaign (Measuring change and deciding when to stop)
+# Corrected memory error counters for two GPUs before and after a four-hour
+# stress run.
+# Illustrative sample from the chapter. The layout is the point: the values are
+# representative, not measured on a particular cluster.
+
+gpu  ecc_corrected_before  ecc_corrected_after  delta  remap_pending
+0    50                    50                   0      0
+3    50                    103                  +53    0              <-- the finding

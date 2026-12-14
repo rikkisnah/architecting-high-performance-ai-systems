@@ -1,0 +1,12 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Slurm for GPU clusters" > "Keeping bad nodes out of the queue"
+# Note: Fragment: one of five parts of the same slurm.conf.
+
+# /etc/slurm/slurm.conf (part 3)
+PrologFlags=Alloc
+Prolog=/etc/slurm/prolog.d/*
+Epilog=/etc/slurm/epilog.d/*
+SchedulerParameters=nohold_on_prolog_fail
+HealthCheckProgram=/usr/sbin/nhc
+HealthCheckInterval=300
+HealthCheckNodeState=ANY,CYCLE

@@ -1,0 +1,29 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Kubernetes and the GPU operators" > "Installing the operators"
+
+# amd-gpu-operator-values.yaml
+node-feature-discovery:
+  enabled: false          # NFD already runs, from the NVIDIA chart
+deviceConfig:
+  spec:
+    selector:
+      feature.node.kubernetes.io/amd-gpu: "true"
+    driver:
+      enable: false       # the driver is in the OS image
+    devicePlugin:
+      devicePluginArguments:
+        resource_naming_strategy: mixed
+      devicePluginTolerations: &serve    # defined once, reused below
+      - key: workload
+        operator: Equal
+        value: serve
+        effect: NoSchedule
+      nodeLabellerTolerations: *serve
+    metricsExporter:
+      enable: true
+      tolerations: *serve
+    configManager:
+      enable: true        # partitioning, used below
+      config:
+        name: config-manager-config
+      configManagerTolerations: *serve

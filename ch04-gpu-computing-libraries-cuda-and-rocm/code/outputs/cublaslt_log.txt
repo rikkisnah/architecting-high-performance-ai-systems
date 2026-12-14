@@ -1,0 +1,11 @@
+# torch 2.14.1+cu130, GPU: NVIDIA GeForce GTX 1650 (sm_75)
+$ CUBLASLT_LOG_LEVEL=5 python cublaslt_log.py N | grep Trace   # timestamps, pointers, Cdesc/Ddesc trimmed
+--- M=4096
+[cublasLtHSHMatmul] Adesc=[rows=1024 cols=1024 ld=1024] Bdesc=[rows=1024 cols=4096 ld=1024] computeDesc=[computeType=COMPUTE_32F scaleType=R_32F smCountTarget=14] algo=[algoId=3 tile=MATMUL_TILE_128x256] workSpaceSizeInBytes=0
+[cublasLtMatmul] Adesc=[rows=1024 cols=1024 ld=1024] Bdesc=[rows=1024 cols=4096 ld=1024] computeDesc=[computeType=COMPUTE_32F scaleType=R_32F transa=OP_T epilogue=EPILOGUE_BIAS] algo=[algoId=3 tile=MATMUL_TILE_128x256] workSpaceSizeInBytes=1048576
+--- M=4097
+[cublasLtHSHMatmul] Adesc=[rows=1024 cols=1024 ld=1024] Bdesc=[rows=1024 cols=4097 ld=1024] computeDesc=[computeType=COMPUTE_32F scaleType=R_32F smCountTarget=14] algo=[algoId=3 tile=MATMUL_TILE_128x256] workSpaceSizeInBytes=0
+[cublasLtMatmul] Adesc=[rows=1024 cols=1024 ld=1024] Bdesc=[rows=1024 cols=4097 ld=1024] computeDesc=[computeType=COMPUTE_32F scaleType=R_32F transa=OP_T epilogue=EPILOGUE_BIAS] algo=[algoId=3 tile=MATMUL_TILE_128x256] workSpaceSizeInBytes=1048576
+--- M=64
+[cublasLtHSHMatmul] Adesc=[rows=1024 cols=1024 ld=1024] Bdesc=[rows=1024 cols=64 ld=1024] computeDesc=[computeType=COMPUTE_32F scaleType=R_32F smCountTarget=14] algo=[algoId=3 tile=MATMUL_TILE_64x64 reductionScheme=REDUCTION_SCHEME_COMPUTE_TYPE numSplitsK=3] workSpaceSizeInBytes=786432
+[cublasLtMatmul] Adesc=[rows=1024 cols=1024 ld=1024] Bdesc=[rows=1024 cols=64 ld=1024] computeDesc=[computeType=COMPUTE_32F scaleType=R_32F transa=OP_T epilogue=EPILOGUE_BIAS] algo=[algoId=3 tile=MATMUL_TILE_64x64 reductionScheme=REDUCTION_SCHEME_COMPUTE_TYPE numSplitsK=3] workSpaceSizeInBytes=1048576

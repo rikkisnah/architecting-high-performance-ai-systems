@@ -1,0 +1,13 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Slurm for GPU clusters" > "Partitions for training, inference, and debugging"
+# Note: Fragment: one of five parts of the same slurm.conf.
+
+# /etc/slurm/slurm.conf (part 2)
+PartitionName=DEFAULT State=UP DefCpuPerGPU=16 DefMemPerGPU=128000
+# Training: whole nodes, jobs of up to a week
+PartitionName=hgx Nodes=hgx-[001-060] OverSubscribe=EXCLUSIVE MaxTime=7-0
+PartitionName=nvl Nodes=nvl-[001-072] OverSubscribe=EXCLUSIVE MaxTime=7-0
+# Batch inference and evaluation: shared nodes, jobs of up to a day
+PartitionName=infer Nodes=h100-[001-008],mi300x-[001-008] MaxTime=1-0
+# Debugging: four dedicated nodes, one-hour jobs
+PartitionName=debug Nodes=hgx-[061-064] MaxTime=1:00:00 Default=YES

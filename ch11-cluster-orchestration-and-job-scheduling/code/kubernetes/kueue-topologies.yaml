@@ -1,0 +1,20 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Gang scheduling and topology-aware placement" > "Placing the job with Kueue"
+
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: Topology
+metadata:
+  name: hgx-fabric          # used by ResourceFlavor b200
+spec:
+  levels:
+  - nodeLabel: gpucluster.io/su
+  - nodeLabel: kubernetes.io/hostname
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: Topology
+metadata:
+  name: nvl-fabric          # used by ResourceFlavor gb200
+spec:
+  levels:
+  - nodeLabel: nvidia.com/gpu.clique
+  - nodeLabel: kubernetes.io/hostname

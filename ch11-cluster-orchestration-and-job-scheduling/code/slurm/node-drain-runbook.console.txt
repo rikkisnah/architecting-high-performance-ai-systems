@@ -1,0 +1,21 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Slurm for GPU clusters" > "Keeping bad nodes out of the queue"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+# Note: Includes the sample output printed in the chapter.
+
+$ sinfo
+PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
+hgx          up 7-00:00:00     52  alloc hgx-[001-052]
+hgx          up 7-00:00:00      8   idle hgx-[053-060]
+nvl          up 7-00:00:00      1  drain nvl-033
+nvl          up 7-00:00:00     71  alloc nvl-[001-032,034-072]
+infer        up 1-00:00:00     16    mix h100-[001-008],mi300x-[001-008]
+debug*       up    1:00:00      4   idle hgx-[061-064]
+$ scontrol update NodeName=hgx-017 State=DRAIN Reason="GPU 3 Xid 79"
+$ sinfo -R
+REASON               USER      TIMESTAMP           NODELIST
+GPU 3 Xid 79         root      2026-11-14T19:20:11 hgx-017
+Prolog error         slurm     2026-11-14T18:02:45 nvl-033
+$ ssh nvl-033 journalctl -t gpu-health --since today
+$ scontrol update NodeName=hgx-017 State=RESUME

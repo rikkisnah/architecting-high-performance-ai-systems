@@ -1,0 +1,39 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Gang scheduling and topology-aware placement" > "Placing the job with Kueue"
+# Note: Keeps the chapter's <yy.mm> placeholder. The chapter omits the RDMA devices and shared-memory volume a production job needs.
+
+apiVersion: jobset.x-k8s.io/v1alpha2
+kind: JobSet
+metadata:
+  name: llm
+  namespace: pretrain
+  labels:
+    kueue.x-k8s.io/queue-name: train
+spec:
+  replicatedJobs:
+  - name: workers
+    replicas: 1
+    template:
+      spec:
+        parallelism: 8
+        completions: 8
+        backoffLimit: 0
+        template:
+          metadata:
+            annotations:
+              kueue.x-k8s.io/podset-required-topology: gpucluster.io/su
+          spec:
+            restartPolicy: Never
+            nodeSelector:
+              pool: hgx
+            containers:
+            - name: trainer
+              image: nvcr.io/nvidia/pytorch:<yy.mm>-py3
+              command: ["torchrun", "--nnodes=8", "--nproc_per_node=8",
+                "--rdzv_backend=c10d",
+                "--rdzv_endpoint=llm-workers-0-0.llm:29500",
+                "pretrain_gpt.py", "--tensor-model-parallel-size=8",
+                "--pipeline-model-parallel-size=2"]
+              resources:
+                limits:
+                  nvidia.com/gpu: 8

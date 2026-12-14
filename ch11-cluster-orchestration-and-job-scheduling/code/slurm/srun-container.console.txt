@@ -1,0 +1,11 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Slurm for GPU clusters" > "Running jobs in containers"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+# Note: Keeps the chapter's <yy.mm> placeholder and its sample output.
+
+$ srun -p debug --gpus=8 \
+    --container-image=nvcr.io#nvidia/pytorch:<yy.mm>-py3 \
+    --container-mounts=/lustre/datasets:/data:ro \
+    python -c "import torch; print(torch.cuda.device_count())"
+8

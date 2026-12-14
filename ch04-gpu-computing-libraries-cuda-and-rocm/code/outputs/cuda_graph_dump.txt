@@ -1,0 +1,5 @@
+# torch 2.14.1+cu130 | NVIDIA GeForce GTX 1650
+nodes: 4  edges: 3
+volta_sgemm_128x32_nn -> _ZN8cublasLt19splitKreduce_kernelILi32ELi16E
+_ZN8cublasLt19splitKreduce_kernelILi32ELi16E -> _ZN2at6native18elementwise_kernelILi128ELi2E
+_ZN2at6native18elementwise_kernelILi128ELi2E -> _ZN2at6native29vectorized_elementwise_kernel

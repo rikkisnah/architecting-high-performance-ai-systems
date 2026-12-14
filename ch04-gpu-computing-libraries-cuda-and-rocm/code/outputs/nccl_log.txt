@@ -1,0 +1,49 @@
+# torch 2.14.1+cu130 (NCCL 2.30.7+cuda13.3), GPU: NVIDIA GeForce GTX 1650 (sm_75); lines verbatim (prefix/long lines trimmed, repeats removed)
+$ NCCL_DEBUG_SUBSYS=INIT,GRAPH,TUNING,ENV python nccl_log.py 1   (world_size=1)
+NCCL INFO NCCL version 2.30.7+cuda13.3
+NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+NCCL INFO NET/IB : No device found.
+NCCL INFO NET/IB : Using [RO]; OOB enp5s0:10.0.0.206<0>
+NCCL INFO Using network Socket
+NCCL INFO Rank 0: 0 CollNet devices
+NCCL INFO comm 0x926aea0 rank 0 nRanks 1 nNodes 1 localRanks 1 localRank 0 MNNVL 0
+NCCL INFO 64 coll channels, 64 collnet channels, 0 nvls channels, 64 p2p channels, 64 p2p channels per peer
+NCCL INFO ncclCommInitRankConfig comm 0x926aea0 rank 0 nranks 1 cudaDev 0 nvmlDev 0 busId 65000 commId 0xa799193f60aba745 - Init COMPLETE
+rank 0: all_reduce ok, x[0] = 1.0, NCCL_ALGO = None
+
+$ ... python nccl_log.py 2   (two ranks on one GPU; NCCL must now plan)
+NCCL INFO Pattern 4, crossNic 0, nChannels 32, bw 40.000000/40.000000, type LOC/PIX, sameChannels 1
+NCCL INFO Pattern 1, crossNic 0, nChannels 32, bw 6.000000/3.000000, type LOC/PIX, sameChannels 1
+NCCL INFO Ring 00 : 0 -> 1 -> 0
+NCCL INFO Ring 00 : 1 -> 0 -> 1
+NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] 1/-1/-1->0->-1 [2] 1/-1/-1->0->-1 [3] 1/-1/-1->0->-1 [4] 1/-1/-1->0->-1 [5] 1/-1/-1->0->-1 [6] 1/-1/-1->0->-1 [
+NCCL INFO P2P Chunksize set to 524288
+NCCL INFO   Algorithm   |                            Tree                  |                            Ring                  |                   Coll
+NCCL INFO   Protocol    |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |             LL |      
+NCCL INFO   Algorithm   |                    CollNetChain                  |                            NVLS                  |                       
+NCCL INFO   Algorithm   |                             PAT                  |
+NCCL INFO Trees [0] -1/-1/-1->1->0 [1] -1/-1/-1->1->0 [2] -1/-1/-1->1->0 [3] -1/-1/-1->1->0 [4] -1/-1/-1->1->0 [5] -1/-1/-1->1->0 [6] -1/-1/-1->1->0 [
+NCCL INFO Channel 00/0 : 1[0] -> 0[0] via P2P/CUMEM
+NCCL INFO Channel 00/0 : 0[0] -> 1[0] via P2P/CUMEM
+rank 0: all_reduce ok, x[0] = 2.0, NCCL_ALGO = None
+rank 1: all_reduce ok, x[0] = 2.0, NCCL_ALGO = None
+
+$ ... python nccl_log.py 2 Ring
+NCCL INFO NCCL_ALGO set by environment to Ring
+rank 0: all_reduce ok, x[0] = 2.0, NCCL_ALGO = Ring
+rank 1: all_reduce ok, x[0] = 2.0, NCCL_ALGO = Ring
+
+$ ... python nccl_log.py 2 NVLS   (exit code 1)
+NCCL INFO NCCL_ALGO set by environment to NVLS
+system76:2277592:2277592 [0] enqueue.cc:2064 (topoGetAlgoInfo) NCCL WARN No algorithm/protocol available for function AllReduce with datatype ncclFloa
+system76:2277593:2277593 [0] enqueue.cc:2064 (topoGetAlgoInfo) NCCL WARN No algorithm/protocol available for function AllReduce with datatype ncclFloa
+torch.distributed.DistBackendError: NCCL error in: /__w/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:3888, invalid usage (run with
+
+$ ... python nccl_log.py 2 Bogus   (exit code 1)
+NCCL INFO NCCL_ALGO set by environment to Bogus
+system76:2277832:2277832 [0] graph/tuning.cc:109 (parseList) NCCL WARN Unrecognized element token "Bogus" when parsing "Bogus"
+system76:2277833:2277833 [0] graph/tuning.cc:109 (parseList) NCCL WARN Unrecognized element token "Bogus" when parsing "Bogus"
+torch.distributed.DistBackendError: NCCL error in: /__w/pytorch/pytorch/torch/csrc/distributed/c10d/NCCLUtils.cpp:92, invalid usage (run with NCCL_DEB
+
+$ ... python nccl_log.py 1 NVLS   (exit code 0: one rank never selects an algorithm)
+rank 0: all_reduce ok, x[0] = 1.0, NCCL_ALGO = NVLS

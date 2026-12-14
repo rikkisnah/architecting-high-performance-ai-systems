@@ -1,0 +1,5 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Sharing the cluster: quotas, fair share, and preemption" > "Measuring whether the policy works"
+
+histogram_quantile(0.95, sum by (le, namespace) (
+  rate(kueue_local_queue_admission_wait_time_seconds_bucket[1d])))

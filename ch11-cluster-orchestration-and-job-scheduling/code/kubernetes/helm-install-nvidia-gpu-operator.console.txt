@@ -1,0 +1,10 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Kubernetes and the GPU operators" > "Installing the operators"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+# Note: Keeps the chapter's <version> placeholder.
+
+$ helm repo add nvidia https://helm.ngc.nvidia.com/nvidia
+$ helm install gpu-operator nvidia/gpu-operator \
+    --namespace gpu-operator --create-namespace \
+    --version <version> -f gpu-operator-values.yaml

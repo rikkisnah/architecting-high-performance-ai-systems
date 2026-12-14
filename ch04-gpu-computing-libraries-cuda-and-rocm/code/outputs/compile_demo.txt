@@ -1,0 +1,32 @@
+# torch 2.14.1+cu130, triton 3.8.0, GPU NVIDIA GeForce GTX 1650 (sm_75)
+=== FX graph captured by TorchDynamo ===
+graph():
+    %l_x_ : torch.Tensor [num_users=1] = placeholder[target=L_x_]
+    %l_w_ : torch.Tensor [num_users=1] = placeholder[target=L_w_]
+    %l_b_ : torch.Tensor [num_users=1] = placeholder[target=L_b_]
+    %matmul : [num_users=1] = call_function[target=operator.matmul](args = (%l_x_, %l_w_), kwargs = {})
+    %add : [num_users=1] = call_function[target=operator.add](args = (%matmul, %l_b_), kwargs = {})
+    %relu : [num_users=1] = call_function[target=torch.relu](args = (%add,), kwargs = {})
+    %mul : [num_users=1] = call_function[target=operator.mul](args = (%relu, 2), kwargs = {})
+    return (mul,)
+=== TORCH_LOGS=guards ===
+| | +- TENSOR_MATCH: check_tensor(L['b'], Tensor, DispatchKeySet(CUDA, BackendSelect, ADInplaceOrView, AutogradCUDA), torch.float16, device=0, requires_grad=False, size=[256], stride=[1])
+| | +- TENSOR_MATCH: check_tensor(L['w'], Tensor, DispatchKeySet(CUDA, BackendSelect, ADInplaceOrView, AutogradCUDA), torch.float16, device=0, requires_grad=False, size=[128, 256], stride=[256, 1])
+| | +- TENSOR_MATCH: check_tensor(L['x'], Tensor, DispatchKeySet(CUDA, BackendSelect, ADInplaceOrView, AutogradCUDA), torch.float16, device=0, requires_grad=False, size=[64, 128], stride=[128, 1])
+=== TORCH_LOGS=output_code ===
+@triton.jit
+def triton_poi_fused_add_mul_relu_0(in_out_ptr0, in_ptr0, xnumel, XBLOCK : tl.constexpr):
+    xnumel = 16384
+    xoffset = tl.program_id(0) * XBLOCK
+    xindex = xoffset + tl.arange(0, XBLOCK)[:]
+    xmask = tl.full([XBLOCK], True, tl.int1)[:]
+    x2 = xindex
+    x0 = (xindex % 256)
+    tmp0 = tl.load(in_out_ptr0 + (x2), None).to(tl.float32)
+    tmp1 = tl.load(in_ptr0 + (x0), None, eviction_policy='evict_last').to(tl.float32)
+    tmp2 = tmp0 + tmp1
+    tmp3 = tl.full([1], 0, tl.int32)
+    tmp4 = tl.maximum(tmp3, tmp2, tl.PropagateNan.ALL)
+    tmp5 = tl.full([1], 2.0, tl.float32)
+    tmp6 = tmp4 * tmp5
+    tl.store(in_out_ptr0 + (x2), tmp6, None)

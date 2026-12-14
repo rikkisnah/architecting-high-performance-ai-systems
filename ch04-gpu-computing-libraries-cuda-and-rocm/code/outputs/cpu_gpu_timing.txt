@@ -1,0 +1,4 @@
+# torch 2.14.1+cu130 | NVIDIA GeForce GTX 1650
+time.time(), no sync   :    0.173 ms  (enqueue only)
+time.time(), with sync : 1166.395 ms
+CUDA events            : 1235.525 ms

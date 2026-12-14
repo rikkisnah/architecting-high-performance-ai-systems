@@ -1,0 +1,17 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Sharing the cluster: quotas, fair share, and preemption" > "QOS tiers and a scavenger tier"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+
+$ sacctmgr -i add qos quick Priority=1000 MaxWall=02:00:00 \
+    MaxTRESPerJob=gres/gpu=8 MaxJobsPerUser=4 Preempt=scavenger
+$ sacctmgr -i add qos scavenger Priority=0 UsageFactor=0 \
+    GraceTime=300
+$ sacctmgr -i modify qos normal set Priority=500 Preempt=scavenger
+$ sacctmgr -i modify account where name=pretrain,posttrain \
+    set QOS=normal DefaultQOS=normal
+$ sacctmgr -i modify account where name=experiments \
+    set QOS=normal,quick,scavenger DefaultQOS=normal \
+    MaxTRES=gres/gpu=64
+$ sacctmgr -i modify account where name=batch-infer \
+    set QOS=scavenger DefaultQOS=scavenger

@@ -1,0 +1,37 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Gang scheduling and topology-aware placement" > "Gang scheduling for multi-node inference"
+# Note: Fragment: the frontend component is omitted in the chapter and <version> is a placeholder.
+
+apiVersion: nvidia.com/v1beta1
+kind: DynamoGraphDeployment
+metadata:
+  name: deepseek-v3
+  namespace: serving
+  annotations:
+    nvidia.com/enable-grove: "false"  # place workers with LWS
+spec:
+  backendFramework: sglang
+  components:
+  # frontend component omitted
+  - name: worker
+    type: worker
+    replicas: 1
+    multinode:
+      nodeCount: 2         # one replica spans two servers
+    podTemplate:
+      spec:
+        nodeSelector:
+          pool: infer-h100
+          nvidia.com/mig.config: all-disabled
+        tolerations:
+        - {key: workload, operator: Equal, value: serve,
+           effect: NoSchedule}
+        containers:
+        - name: main
+          image: nvcr.io/nvidia/ai-dynamo/sglang-runtime:<version>
+          command: ["python3", "-m", "dynamo.sglang"]
+          args: ["--model-path", "deepseek-ai/DeepSeek-V3",
+                 "--tp-size", "16"]
+          resources:
+            limits:
+              nvidia.com/gpu: 8   # per server: 16 GPUs in all

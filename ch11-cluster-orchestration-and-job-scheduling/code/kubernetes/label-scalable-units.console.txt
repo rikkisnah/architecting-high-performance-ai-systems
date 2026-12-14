@@ -1,0 +1,7 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Gang scheduling and topology-aware placement" > "Placing the job with Kueue"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+
+$ kubectl label nodes hgx-0{01..32} gpucluster.io/su=su1
+$ kubectl label nodes hgx-0{33..64} gpucluster.io/su=su2

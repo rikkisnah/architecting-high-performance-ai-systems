@@ -1,0 +1,8 @@
+# Chapter 10, "Burn-in, Validation, and Commissioning"
+# Section: Checking the fabric with RDMA and NCCL tests (Measuring pairs, then groups, then everything)
+# Summary line of one pairwise ib_write_bw run.
+# Illustrative sample from the chapter. The layout is the point: the values are
+# representative, not measured on a particular cluster.
+
+ #bytes   #iterations  BW peak[Gb/sec]  BW average[Gb/sec]  MsgRate[Mpps]
+ 65536    1912345      392.31           391.87              0.747

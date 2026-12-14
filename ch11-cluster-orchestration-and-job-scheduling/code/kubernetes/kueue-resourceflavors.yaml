@@ -1,0 +1,22 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Kubernetes and the GPU operators" > "One batch scheduler per pool"
+
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ResourceFlavor
+metadata:
+  name: b200
+spec:
+  nodeLabels:
+    pool: hgx
+  tolerations:
+  - {key: workload, operator: Equal, value: train, effect: NoSchedule}
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ResourceFlavor
+metadata:
+  name: gb200
+spec:
+  nodeLabels:
+    pool: nvl
+  tolerations:
+  - {key: workload, operator: Equal, value: train, effect: NoSchedule}

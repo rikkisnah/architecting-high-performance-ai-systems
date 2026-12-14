@@ -1,0 +1,12 @@
+# Chapter 10, "Burn-in, Validation, and Commissioning"
+# Section: Checking every node (DCGM on NVIDIA: Watching while it runs)
+# Abridged output of watch_gpu_telemetry.sh. The last column is a bitmask of the
+# active reasons: 0x4 software power cap, 0x20 software thermal slowdown,
+# 0x40 hardware thermal slowdown, 0x80 hardware power brake.
+# Illustrative sample from the chapter. The layout is the point: the values are
+# representative, not measured on a particular cluster.
+
+index, temperature.gpu, clocks.sm [MHz], power.draw [W], clocks_event_reasons.active
+0, 64, 1755 MHz, 698.40 W, 0x0000000000000004
+1, 66, 1755 MHz, 701.12 W, 0x0000000000000004
+5, 87, 1410 MHz, 640.85 W, 0x0000000000000040

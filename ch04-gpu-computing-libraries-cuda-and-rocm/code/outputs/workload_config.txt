@@ -1,0 +1,22 @@
+# torch 2.14.1+cu130, GPU: NVIDIA GeForce GTX 1650 (sm_75)
+{
+  "config": {
+    "model_name": "mlp-1024x4096",
+    "batch_size": 64,
+    "sequence_length": 1,
+    "hidden_size": 1024,
+    "precision": "float16",
+    "warmup_steps": 10,
+    "measure_steps": 50,
+    "parallel_config": {
+      "dp": 1,
+      "tp": 1,
+      "pp": 1
+    }
+  },
+  "metric": {
+    "step_time_ms": 3.8386
+  },
+  "device": "NVIDIA GeForce GTX 1650",
+  "torch": "2.14.1+cu130"
+}

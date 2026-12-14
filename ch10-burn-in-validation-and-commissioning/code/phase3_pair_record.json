@@ -1,0 +1,12 @@
+{
+  "phase": 3,
+  "pair": ["node01", "node02"],
+  "ib_write_bw_gbps": {"mlx5_0": 392.4, "mlx5_1": 391.8},
+  "allreduce_busbw_GBps_at_1GB": 368.7,
+  "link_counters": {
+    "mlx5_0": {"flaps_before": 0, "flaps_after": 0, "effective_ber_after": 0},
+    "mlx5_1": {"flaps_before": 0, "flaps_after": 0, "effective_ber_after": 0}
+  },
+  "leaf_switch": {"id": "leaf03", "discards_delta": 0, "max_asic_temp_c": 71},
+  "verdict": "pass"
+}

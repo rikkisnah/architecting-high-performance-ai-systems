@@ -1,0 +1,16 @@
+# torch 2.14.1+cu130, triton 3.8.0, GPU NVIDIA GeForce GTX 1650 (sm_75)
+GPU peak memory bandwidth: 192 GB/s (from device properties)
+[tiny: relu(x+1)*2, 256 floats] eager: 31.5 us per call end to end
+   at::native::vectorized_elementwise_kernel         1.4 us     1.4 GB/s    0.7% of peak
+   at::native::vectorized_elementwise_kernel         1.3 us     1.5 GB/s    0.8% of peak
+   at::native::vectorized_elementwise_kernel         1.3 us     1.6 GB/s    0.8% of peak
+[tiny: relu(x+1)*2, 256 floats] compiled: 65.0 us per call end to end
+   triton_poi_fused_add_mul_relu_0                   1.2 us     1.8 GB/s    0.9% of peak
+[transposed add: x.t()+1, 4096^2] eager: 857.9 us per call end to end
+   at::native::vectorized_elementwise_kernel       835.7 us   160.6 GB/s   83.6% of peak
+[transposed add: x.t()+1, 4096^2] compiled: 851.4 us per call end to end
+   triton_poi_fused_add_t_0                        927.1 us   144.8 GB/s   75.4% of peak
+[column sum: x.sum(0), 8192x4096] eager: 844.2 us per call end to end
+   at::native::reduce_kernel                       788.9 us   170.1 GB/s   88.6% of peak
+[column sum: x.sum(0), 8192x4096] compiled: 761.7 us per call end to end
+   triton_red_fused_sum_0                          760.6 us   176.5 GB/s   91.9% of peak

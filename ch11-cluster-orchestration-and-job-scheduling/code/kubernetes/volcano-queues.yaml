@@ -1,0 +1,18 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Sharing the cluster: quotas, fair share, and preemption" > "The same policy in Kueue and Volcano"
+
+apiVersion: scheduling.volcano.sh/v1beta1
+kind: Queue
+metadata:
+  name: serving
+spec:
+  weight: 19
+  reclaimable: false
+---
+apiVersion: scheduling.volcano.sh/v1beta1
+kind: Queue
+metadata:
+  name: batch-infer
+spec:
+  weight: 1
+  reclaimable: true

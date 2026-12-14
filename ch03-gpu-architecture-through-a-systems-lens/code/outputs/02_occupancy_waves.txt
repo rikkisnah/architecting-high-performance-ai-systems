@@ -1,0 +1,7 @@
+# Chapter 3, GPU Architecture Through a Systems Lens
+# Section: Learning the GPU programming model > Running thread blocks on streaming multiprocessors
+# Output of the listing in 02_occupancy_waves.cu.
+# Captured on a GeForce GTX 1650. Everything after the blank line is exactly as printed in the chapter.
+
+SMs: 14, thread blocks per SM: 4, resident: 56
+total thread blocks: 131072, waves: 2341

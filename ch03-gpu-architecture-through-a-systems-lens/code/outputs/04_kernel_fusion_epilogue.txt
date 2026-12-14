@@ -1,0 +1,7 @@
+# Chapter 3, GPU Architecture Through a Systems Lens
+# Section: Tracing a matrix multiplication from HBM to Tensor Cores and back > Step 8: Writing the tile in the epilogue
+# Timings for the unfused and fused kernels in 04_kernel_fusion_epilogue.cu on a 4,096 x 4,096 FP32 tensor.
+# Captured on a GeForce GTX 1650. Everything after the blank line is exactly as printed in the chapter.
+
+unfused: 3.155 ms, bytes moved 470 MB, 148.9 GB/s
+fused:   1.197 ms, bytes moved 201 MB, 168.2 GB/s

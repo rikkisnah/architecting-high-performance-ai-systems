@@ -1,0 +1,9 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Slurm for GPU clusters" > "Describing GPUs to Slurm"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+# Note: Includes the sample output printed in the chapter.
+
+$ slurmd -C
+NodeName=hgx-001 CPUs=224 Boards=1 SocketsPerBoard=2 CoresPerSocket=56 ThreadsPerCore=2 RealMemory=2063767 Gres=gpu:nvidia_b200:8
+Found gpu:nvidia_b200:8 with Autodetect=nvml (Substring of gpu name may be used instead)

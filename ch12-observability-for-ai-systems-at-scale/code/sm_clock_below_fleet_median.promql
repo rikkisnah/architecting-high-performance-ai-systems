@@ -1,0 +1,9 @@
+# Chapter 12, "Observability for AI Systems at Scale"
+# Section: Following a symptom down to its cause (Move 3: find the scope)
+# Prometheus expression that flags any GPU whose SM clock is more than
+# 10 percent below the fleet median.
+# Fragment: it is a query expression, not a complete alerting rule file. Paste it
+# into the Prometheus expression browser, or use it as the expr of a rule.
+# Needs Prometheus scraping DCGM Exporter.
+
+DCGM_FI_DEV_SM_CLOCK < 0.9 * scalar(quantile(0.5, DCGM_FI_DEV_SM_CLOCK))

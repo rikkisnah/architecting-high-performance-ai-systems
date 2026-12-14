@@ -1,0 +1,15 @@
+# torch 2.14.1+cu130, triton 3.8.0, GPU NVIDIA GeForce GTX 1650 (sm_75)
+$ python recompile_demo.py
+batch sizes [1, 2, 3, 4, 5, 6, 7, 8], cache_size_limit=8
+static shapes (no auto-dynamic)    compilations=8  wall=  1.0s
+default (automatic dynamic)        compilations=2  wall=  0.3s
+mark_dynamic on batch dim          compilations=2  wall=  0.4s
+pad to buckets [4, 8]              compilations=2  wall=  0.2s
+
+$ TORCH_LOGS=recompiles python recompile_demo.py   # first 6 lines, log prefix stripped
+Recompiling function f in recompile_demo.py:33
+    triggered by the following guard failure(s):
+    - 0/0: tensor 'x' size mismatch at index 0. expected 1, actual 2
+Recompiling function f in recompile_demo.py:33
+    triggered by the following guard failure(s):
+    - 0/1: tensor 'x' size mismatch at index 0. expected 2, actual 3

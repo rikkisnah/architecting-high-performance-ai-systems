@@ -1,0 +1,28 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Gang scheduling and topology-aware placement" > "Placing the job with Slurm"
+
+# /etc/slurm/topology.yaml
+---
+- topology: hgx-tree
+  cluster_default: true
+  tree:
+    switches:
+      - switch: spine
+        children: su[1-2]
+      - switch: su1
+        nodes: hgx-[001-032]
+      - switch: su2
+        nodes: hgx-[033-064]
+- topology: nvl-blocks
+  cluster_default: false
+  block:
+    block_sizes: [18, 36, 72]
+    blocks:
+      - block: rack1
+        nodes: nvl-[001-018]
+      - block: rack2
+        nodes: nvl-[019-036]
+      - block: rack3
+        nodes: nvl-[037-054]
+      - block: rack4
+        nodes: nvl-[055-072]

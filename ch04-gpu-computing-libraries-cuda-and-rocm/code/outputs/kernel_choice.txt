@@ -1,0 +1,5 @@
+# torch 2.14.1+cu130 | NVIDIA GeForce GTX 1650
+fp16 4096           380801.7 us  volta_fp16_s884gemm_fp16_128x256_ldg8_f2f_nn
+fp16 4097 (odd)      81799.6 us  volta_fp16_sgemm_fp16_32x128_nn
+fp32 4096            80864.5 us  volta_sgemm_32x128_nn
+fp16 w.T (view)     374058.5 us  volta_fp16_s884gemm_fp16_128x256_ldg8_f2f_tn

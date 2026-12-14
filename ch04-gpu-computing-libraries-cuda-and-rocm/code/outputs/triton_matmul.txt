@@ -1,0 +1,8 @@
+# torch 2.14.1+cu130, triton 3.8.0, GPU NVIDIA GeForce GTX 1650 (sm_75)
+autotune picked: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None
+grid: (16, 16)
+max abs error vs torch: 0.0625 allclose(atol=1e-1): True
+triton: 3.806 ms  564 GFLOP/s
+torch : 8.531 ms  252 GFLOP/s
+PTX lines with mma.sync: 0
+PTX lines with fma.rn: 1024

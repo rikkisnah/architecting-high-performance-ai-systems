@@ -1,0 +1,15 @@
+# Chapter 10, "Burn-in, Validation, and Commissioning"
+# Section: Checking every node (DCGM on NVIDIA: Reading the result)
+# How the three rules for reading a DCGM report look in a report.
+# Illustrative sample from the chapter. The layout is the point: the values are
+# representative, not measured on a particular cluster.
+
+# Rule 1: a skip is not a pass
+nvbandwidth   all GPUs   Skip   "NVLink not detected"          -> fix the setup, then rerun
+
+# Rule 2: read the reason
+diagnostic    GPU 7      Fail   "thermal violations"           -> check cooling before the GPU
+
+# Rule 3: know the limit
+run 1: diagnostic GPU 7 Fail
+run 2: diagnostic GPU 7 Fail                                    -> stop retesting, open the vendor's process

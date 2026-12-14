@@ -1,0 +1,31 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Sharing the cluster: quotas, fair share, and preemption" > "The same policy in Kueue and Volcano"
+# Note: Fragment: the first YAML document is a set of fields to add to an existing object's spec.
+
+# Added to spec of ClusterQueue training
+  cohortName: training-pools
+  admissionScope:
+    admissionMode: UsageBasedAdmissionFairSharing
+  preemption:
+    reclaimWithinCohort: Any
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata:
+  name: scavenger
+spec:
+  cohortName: training-pools
+  namespaceSelector: {}
+  resourceGroups:
+  - coveredResources: ["cpu", "memory", "nvidia.com/gpu"]
+    flavors:
+    - name: b200
+      resources:
+      - {name: cpu, nominalQuota: 0}
+      - {name: memory, nominalQuota: 0}
+      - {name: "nvidia.com/gpu", nominalQuota: 0}
+    - name: gb200
+      resources:
+      - {name: cpu, nominalQuota: 0}
+      - {name: memory, nominalQuota: 0}
+      - {name: "nvidia.com/gpu", nominalQuota: 0}

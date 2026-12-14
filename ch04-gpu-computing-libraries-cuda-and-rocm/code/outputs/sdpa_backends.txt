@@ -1,0 +1,6 @@
+# torch 2.14.1+cu130, GPU: NVIDIA GeForce GTX 1650 (sm_75); stdout only (UserWarnings on stderr state: Flash/cuDNN attention only support sm80-sm121)
+FLASH_ATTENTION      FAIL No available kernel. Aborting execution.
+EFFICIENT_ATTENTION  ok    30.591 ms  extra peak     2.0 MiB
+CUDNN_ATTENTION      FAIL No available kernel. Aborting execution.
+MATH                 ok    24.361 ms  extra peak   304.0 MiB
+default dispatch kernels: ['fmha_cutlassF_f16_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::Params)', 'void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<long>, std::array<char*, 1ul>)']

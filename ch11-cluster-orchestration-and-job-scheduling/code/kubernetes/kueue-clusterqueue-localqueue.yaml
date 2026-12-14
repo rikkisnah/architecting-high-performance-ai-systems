@@ -1,0 +1,30 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Kubernetes and the GPU operators" > "One batch scheduler per pool"
+
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata:
+  name: training
+spec:
+  namespaceSelector: {}        # any namespace with a LocalQueue
+  resourceGroups:
+  - coveredResources: ["cpu", "memory", "nvidia.com/gpu"]
+    flavors:
+    - name: b200
+      resources:
+      - {name: cpu, nominalQuota: 14336}
+      - {name: memory, nominalQuota: 128000Gi}
+      - {name: "nvidia.com/gpu", nominalQuota: 512}
+    - name: gb200
+      resources:
+      - {name: cpu, nominalQuota: 10368}
+      - {name: memory, nominalQuota: 63360Gi}
+      - {name: "nvidia.com/gpu", nominalQuota: 288}
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata:
+  name: train
+  namespace: pretrain
+spec:
+  clusterQueue: training

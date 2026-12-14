@@ -1,0 +1,13 @@
+# Chapter 3, GPU Architecture Through a Systems Lens
+# Section: Extracting performance from a GPU > Applying a diagnostic checklist
+# PyTorch Profiler columns for five T = 1 and three T = 4,096 matrix multiplications. The chapter prints this table without the script that produced it.
+# Captured on a GeForce GTX 1650. Everything after the blank line is exactly as printed in the chapter.
+
+T=1 (5 calls)
+Kernel                                         CUDA total   CUDA avg   Calls
+gemv2N_kernel<..., __nv_bfloat16, float ...>     4.741 ms   948.1 us       5
+cublasLt::splitKreduce_kernel<...>             209.147 us    41.8 us       5
+
+T=4096 (3 calls)
+Kernel                                         CUDA total   CUDA avg   Calls
+magma_sgemmEx_kernel<float, __nv_bfloat16 ...>     1.044 s  347.8 ms       3

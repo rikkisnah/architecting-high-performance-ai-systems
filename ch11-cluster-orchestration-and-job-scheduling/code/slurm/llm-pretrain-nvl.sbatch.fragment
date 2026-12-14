@@ -1,0 +1,9 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Gang scheduling and topology-aware placement" > "Placing the job with Slurm"
+# Note: Fragment: only the directives that differ from the hgx job script; cannot run alone.
+
+#SBATCH --partition=nvl
+#SBATCH --nodes=16
+#SBATCH --ntasks-per-node=1
+#SBATCH --gpus-per-node=4
+#SBATCH --segment=16

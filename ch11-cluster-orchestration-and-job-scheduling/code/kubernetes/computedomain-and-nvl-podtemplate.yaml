@@ -1,0 +1,32 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Gang scheduling and topology-aware placement" > "Placing the job with Kueue"
+# Note: Fragment: the second YAML document lists only the fields to change in the JobSet pod template; the file cannot be applied as a whole.
+
+apiVersion: resource.nvidia.com/v1beta1
+kind: ComputeDomain
+metadata:
+  name: llm-nvl
+  namespace: pretrain
+spec:
+  numNodes: 0                 # deprecated field; leave it at 0
+  channel:
+    resourceClaimTemplate:
+      name: llm-nvl-imex
+---
+# Changes to the JobSet's pod template for the nvl pool
+metadata:
+  annotations:
+    kueue.x-k8s.io/podset-required-topology: nvidia.com/gpu.clique
+spec:
+  nodeSelector:
+    pool: nvl
+  resourceClaims:
+  - name: imex
+    resourceClaimTemplateName: llm-nvl-imex
+  containers:
+  - name: trainer
+    resources:
+      limits:
+        nvidia.com/gpu: 4
+      claims:
+      - name: imex

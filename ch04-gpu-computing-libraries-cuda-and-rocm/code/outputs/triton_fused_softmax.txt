@@ -1,0 +1,7 @@
+# torch 2.14.1+cu130, triton 3.8.0, GPU NVIDIA GeForce GTX 1650 (sm_75)
+grid=(8192,) BLOCK=1024 num_warps=4
+max abs error vs torch: 7.450580596923828e-09 allclose: True
+triton: 0.408 ms  164.6 GB/s (ideal traffic)
+torch : 0.418 ms  160.4 GB/s (ideal traffic)
+tt.reduce ops in the one kernel: 2
+ptx: ['.target sm_75', '.visible .entry softmax_kernel(']

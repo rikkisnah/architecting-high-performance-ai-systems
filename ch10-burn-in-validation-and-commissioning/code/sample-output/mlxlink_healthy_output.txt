@@ -1,0 +1,14 @@
+# Chapter 10, "Burn-in, Validation, and Commissioning"
+# Section: Checking the fabric with RDMA and NCCL tests (Checking link health at every layer of the fabric, before you measure bandwidth)
+# The first lines of a healthy mlxlink report.
+# Illustrative sample from the chapter. The layout is the point: the values are
+# representative, not measured on a particular cluster.
+
+$ mlxlink -d mlx5_0 -m -c -e
+State                        : Active
+Physical state               : LinkUp
+Speed                        : 400G
+Time Since Last Clear (Min)  : 5214
+Raw Physical BER             : 1.5e-09
+Effective Physical Errors    : 0
+Effective Physical BER       : 1.5e-254

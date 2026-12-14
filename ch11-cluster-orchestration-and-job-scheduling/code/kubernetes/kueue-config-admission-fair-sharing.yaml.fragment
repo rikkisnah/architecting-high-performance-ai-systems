@@ -1,0 +1,14 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Sharing the cluster: quotas, fair share, and preemption" > "The same policy in Kueue and Volcano"
+# Note: Fragment: keys to add to an existing Kueue Configuration.
+
+# Added to the Kueue Configuration in the ConfigMap
+# kueue-system/kueue-manager-config
+admissionFairSharing:
+  usageHalfLifeTime: 168h      # seven days, as in Slurm
+  usageSamplingInterval: 5m
+  resourceWeights:
+    nvidia.com/gpu: 1
+metrics:
+  localQueueMetrics:
+    enable: true

@@ -1,0 +1,12 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Sharing the cluster: quotas, fair share, and preemption" > "Runbook: why is this job pending?"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+# Note: Includes the sample output printed in the chapter.
+
+$ squeue -j 41237 -o "%.8i %.12a %.6D %.8q %.12r %S"
+   JOBID      ACCOUNT  NODES      QOS       REASON START_TIME
+   41237     pretrain      8   normal     Priority N/A
+$ sprio -j 41237
+$ sshare -l -A pretrain,posttrain,experiments
+$ squeue -p hgx -t PD -o "%.8i %.12a %.6D %.8q %.12r" --sort=-p

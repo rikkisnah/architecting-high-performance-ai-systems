@@ -1,0 +1,9 @@
+# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Section: "Kubernetes and the GPU operators" > "One batch scheduler per pool"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+# Note: Keeps the chapter's <version> placeholder.
+
+$ helm repo add volcano-sh https://volcano-sh.github.io/helm-charts
+$ helm install volcano volcano-sh/volcano \
+    --namespace volcano-system --create-namespace --version <version>

@@ -1,0 +1,14 @@
+# Chapter 10, "Burn-in, Validation, and Commissioning"
+# Section: Checking the fabric with RDMA and NCCL tests (Knowing which path you are testing)
+# Abridged NCCL transport lines and a NIC counter read before and after the run.
+# Every connection is via P2P and the counter did not move, so the test stayed
+# inside the box.
+# Illustrative sample from the chapter. The layout is the point: the values are
+# representative, not measured on a particular cluster.
+
+NCCL INFO Channel 00/24 : 0 1 2 3 4 5 6 7
+NCCL INFO Channel 00 : 0[0] -> 1[1] via P2P/CUMEM
+NCCL INFO NVLS multicast support is available on dev 0
+NCCL INFO Connected all rings
+
+/sys/class/infiniband/mlx5_0/ports/1/counters   before: 8123456789   after: 8123456789
