@@ -1,4 +1,4 @@
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Chapter 11B, "Job Scheduling: Placement, Fair Share, and Preemption"
 # Section: "Gang scheduling and topology-aware placement" > "Placing the job with Kueue"
 # Note: Fragment: the second YAML document lists only the fields to change in the JobSet pod template; the file cannot be applied as a whole.
 

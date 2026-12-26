@@ -1,6 +1,6 @@
 # Chapter 6 Worksheet: High-Performance Networking for AI
 
-This worksheet covers both parts of the chapter: Part 6A (GPU communication and fabric topologies) and Part 6B (fabric technologies and diagnostics). Work through it after reading both parts. Answers are at the end, hidden by default.
+Chapter 6 comes in two parts, and this worksheet covers both: Chapter 6A (GPU communication and fabric topologies) and Chapter 6B (fabric technologies and diagnostics). Work through it after reading both. Answers are at the end, hidden by default.
 
 ## Learning objectives
 
@@ -91,7 +91,7 @@ The bus bandwidth factor is 2(N − 1)/N for all-reduce, (N − 1)/N for all-gat
 1. Compute the all-reduce factor and the all-gather factor for N = 8.
 2. Suppose an all-reduce of a 140 GB buffer among the eight GPUs of one server takes 0.40 s. Compute the algorithm bandwidth and the bus bandwidth.
 3. The chapter says an all-reduce inside one HGX B300 server should approach NVLink's per-direction bandwidth of 900 GB/s. Is the result in part 2 at that target? What time t would meet it exactly?
-4. An all-reduce reports a bus bandwidth well above the link rate. What does the chapter say this indicates?
+4. With in-network reduction, each GPU sends its buffer once and receives the result once (Chapter 6A). The bus bandwidth formula still applies the 2(N − 1)/N factor. What would you expect the reported bus bandwidth to do relative to the link rate?
 
 ### Exercise 5: Bandwidth and latency ratios
 
@@ -172,7 +172,7 @@ Questions to answer in your lab notes:
 1. All-reduce: 2 × 7 ÷ 8 = 1.75. All-gather: 7 ÷ 8 = 0.875.
 2. Algorithm bandwidth = 140 ÷ 0.40 = 350 GB/s. Bus bandwidth = 350 × 1.75 = 612.5 GB/s.
 3. No. 612.5 GB/s is well below 900 GB/s, which points to a problem to investigate. To reach 900 GB/s of bus bandwidth, the algorithm bandwidth must be 900 ÷ 1.75 ≈ 514 GB/s, so t ≈ 140 ÷ 514 ≈ 0.27 s.
-4. That the network itself did part of the work. With in-network reduction each GPU sends its buffer once and receives the result once, so its traffic roughly halves while the formula still assumes the full factor; bus bandwidth can then approach twice the link rate.
+4. It can exceed the link rate and approach about twice it. Each GPU's traffic roughly halves, while the formula still assumes the full factor. This follows from the chapter's description; the chapter does not state it.
 
 ### Exercise 5
 

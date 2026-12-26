@@ -1,5 +1,5 @@
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
-# Section: "Sharing the cluster: quotas, fair share, and preemption" > "Fair share for each kind of work"
+# Chapter 11B, "Job Scheduling: Placement, Fair Share, and Preemption"
+# Section: "Sharing the cluster" > "Fair share for each kind of work"
 # Note: Fragment: one of five parts of the same slurm.conf.
 
 # /etc/slurm/slurm.conf (part 5)

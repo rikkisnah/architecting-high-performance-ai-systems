@@ -1,4 +1,4 @@
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Chapter 11A, "Cluster Orchestration with Slurm and Kubernetes"
 # Section: "Kubernetes and the GPU operators" > "Partitioning the inference GPUs"
 # Console transcript from the chapter. Lines that start with $ are commands;
 # any other lines are continuation lines or the sample output shown in the chapter.
@@ -9,5 +9,5 @@ $ kubectl label node h100-001 \
     nvidia.com/mig.config=all-1g.10gb --overwrite
 $ kubectl get node h100-001 -L nvidia.com/mig.config.state
 NAME       STATUS                     ROLES    AGE   VERSION   MIG.CONFIG.STATE
-h100-001   Ready,SchedulingDisabled   <none>   41d   v1.34.2   success
+h100-001   Ready,SchedulingDisabled   <none>   41d   v1.37.0   success
 $ kubectl uncordon h100-001

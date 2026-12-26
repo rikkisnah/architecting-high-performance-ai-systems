@@ -1,4 +1,4 @@
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Chapter 11A, "Cluster Orchestration with Slurm and Kubernetes"
 # Section: "Kubernetes and the GPU operators" > "One batch scheduler per pool"
 
 apiVersion: scheduling.volcano.sh/v1beta1

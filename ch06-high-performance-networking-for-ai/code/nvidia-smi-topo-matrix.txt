@@ -1,5 +1,5 @@
-# Chapter 6 (Part 6A), "High-Performance Networking for AI"
-# Section: "How GPUs reach each other's memory" > "GPUDirect RDMA: taking host memory out of the data path"
+# Chapter 6A, "GPU Communication and AI Fabric Topologies"
+# Section: "How GPUs reach each other's memory" > "RDMA: handing the transfer to the NIC" > "GPUDirect RDMA"
 # Example matrix that the chapter shows for the command: nvidia-smi topo -m
 # Note: this is the chapter's illustrative output, not a script. Columns are
 # aligned here with spaces for readability.

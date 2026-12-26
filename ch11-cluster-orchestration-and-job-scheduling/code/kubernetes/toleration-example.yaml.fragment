@@ -1,0 +1,9 @@
+# Chapter 11A, "Cluster Orchestration with Slurm and Kubernetes"
+# Section: "Kubernetes and the GPU operators" > "Installing the operators"
+# Note: Fragment: lines from a pod specification that match the taint in taint-example.console.txt.
+
+tolerations:
+- key: workload
+  operator: Equal
+  value: train
+  effect: NoSchedule

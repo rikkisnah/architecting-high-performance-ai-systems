@@ -1,0 +1,9 @@
+# Chapter 11A, "Cluster Orchestration with Slurm and Kubernetes"
+# Section: "Slurm for GPU clusters" > "Keeping each job on its own GPUs"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+# Note: Includes the sample output printed in the chapter, which is abbreviated.
+
+$ slurmd -G
+slurmd: Gres Name=gpu Type=nvidia_b200 Count=1 Index=0 File=/dev/nvidia0 Cores=0-55 CoreCnt=112 ...
+slurmd: Gres Name=gpu Type=nvidia_b200 Count=1 Index=4 File=/dev/nvidia4 Cores=56-111 CoreCnt=112 ...

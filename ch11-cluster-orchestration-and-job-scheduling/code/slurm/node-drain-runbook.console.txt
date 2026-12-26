@@ -1,4 +1,4 @@
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Chapter 11A, "Cluster Orchestration with Slurm and Kubernetes"
 # Section: "Slurm for GPU clusters" > "Keeping bad nodes out of the queue"
 # Console transcript from the chapter. Lines that start with $ are commands;
 # any other lines are continuation lines or the sample output shown in the chapter.
@@ -17,5 +17,4 @@ $ sinfo -R
 REASON               USER      TIMESTAMP           NODELIST
 GPU 3 Xid 79         root      2026-11-14T19:20:11 hgx-017
 Prolog error         slurm     2026-11-14T18:02:45 nvl-033
-$ ssh nvl-033 journalctl -t gpu-health --since today
-$ scontrol update NodeName=hgx-017 State=RESUME
+$ ssh hgx-017 "journalctl -k --since today --grep='NVRM: Xid'"

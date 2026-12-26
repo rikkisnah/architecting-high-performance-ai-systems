@@ -26,7 +26,8 @@ This repository holds, for every chapter:
 | Chapter | Title | Folder |
 |---|---|---|
 | 5 | GPU Server and Rack Architecture | [ch05-gpu-server-and-rack-architecture](ch05-gpu-server-and-rack-architecture/) |
-| 6 | High-Performance Networking for AI | [ch06-high-performance-networking-for-ai](ch06-high-performance-networking-for-ai/) |
+| 6A | GPU Communication and AI Fabric Topologies | [ch06-high-performance-networking-for-ai](ch06-high-performance-networking-for-ai/) |
+| 6B | AI Fabric Technologies and Diagnostics | [ch06-high-performance-networking-for-ai](ch06-high-performance-networking-for-ai/) |
 | 7 | Storage and Data Pipeline Architecture | [ch07-storage-and-data-pipeline-architecture](ch07-storage-and-data-pipeline-architecture/) |
 | 8 | Distributed Training at Scale | [ch08-distributed-training-at-scale](ch08-distributed-training-at-scale/) |
 | 9 | AI Inference at Scale | [ch09-ai-inference-at-scale](ch09-ai-inference-at-scale/) |
@@ -36,9 +37,12 @@ This repository holds, for every chapter:
 | Chapter | Title | Folder |
 |---|---|---|
 | 10 | Burn-in, Validation, and Commissioning | [ch10-burn-in-validation-and-commissioning](ch10-burn-in-validation-and-commissioning/) |
-| 11 | Cluster Orchestration and Job Scheduling | [ch11-cluster-orchestration-and-job-scheduling](ch11-cluster-orchestration-and-job-scheduling/) |
+| 11A | Cluster Orchestration with Slurm and Kubernetes | [ch11-cluster-orchestration-and-job-scheduling](ch11-cluster-orchestration-and-job-scheduling/) |
+| 11B | Job Scheduling: Placement, Fair Share, and Preemption | [ch11-cluster-orchestration-and-job-scheduling](ch11-cluster-orchestration-and-job-scheduling/) |
 | 12 | Observability for AI Systems at Scale | [ch12-observability-for-ai-systems-at-scale](ch12-observability-for-ai-systems-at-scale/) |
 | 13 | Scaling, Cost Optimization, and the Road Ahead | [ch13-scaling-cost-optimization-and-the-road-ahead](ch13-scaling-cost-optimization-and-the-road-ahead/) |
+
+Two chapters come in two parts. Chapters 6A and 6B (High-Performance Networking for AI) share the `ch06` folder, and Chapters 11A and 11B (Cluster Orchestration and Job Scheduling) share the `ch11` folder. Each of those folders has one `README.md` and one `WORKSHEET.md` that cover both parts and say which part each file or question belongs to.
 
 ## How each chapter folder is laid out
 
@@ -70,7 +74,7 @@ The book is in technical review. The contents of this repository follow the manu
 This is an early version shared for feedback:
 
 - The summaries and worksheets were drafted with AI assistance from the manuscript and are still being checked by the authors.
-- The Chapter 6 worksheet was written while that chapter was being split into two parts and will be revised.
+- The Chapter 6 and Chapter 11 folders follow the split chapters (6A and 6B, 11A and 11B). Their worksheets were checked against the split text in December 2026.
 - Listings that need a GPU, a cluster, Slurm, or Kubernetes are reproduced as they appear in the chapters. Each chapter's `README.md` says which files have been run and which are fragments.
 
 If you find a mistake, please open an issue.

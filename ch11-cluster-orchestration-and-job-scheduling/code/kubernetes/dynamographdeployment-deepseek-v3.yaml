@@ -1,6 +1,6 @@
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Chapter 11B, "Job Scheduling: Placement, Fair Share, and Preemption"
 # Section: "Gang scheduling and topology-aware placement" > "Gang scheduling for multi-node inference"
-# Note: Fragment: the frontend component is omitted in the chapter and <version> is a placeholder.
+# Note: Fragment: the frontend component is omitted in the chapter.
 
 apiVersion: nvidia.com/v1beta1
 kind: DynamoGraphDeployment
@@ -28,7 +28,7 @@ spec:
            effect: NoSchedule}
         containers:
         - name: main
-          image: nvcr.io/nvidia/ai-dynamo/sglang-runtime:<version>
+          image: nvcr.io/nvidia/ai-dynamo/sglang-runtime:1.7.0
           command: ["python3", "-m", "dynamo.sglang"]
           args: ["--model-path", "deepseek-ai/DeepSeek-V3",
                  "--tp-size", "16"]

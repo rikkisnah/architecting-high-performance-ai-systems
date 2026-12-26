@@ -1,4 +1,4 @@
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Chapter 11A, "Cluster Orchestration with Slurm and Kubernetes"
 # Section: "Slurm for GPU clusters" > "Partitions for training, inference, and debugging"
 # Note: Fragment: one of five parts of the same slurm.conf.
 

@@ -1,4 +1,4 @@
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Chapter 11A, "Cluster Orchestration with Slurm and Kubernetes"
 # Section: "Slurm for GPU clusters" > "Keeping each job on its own GPUs"
 # Console transcript from the chapter. Lines that start with $ are commands;
 # any other lines are continuation lines or the sample output shown in the chapter.

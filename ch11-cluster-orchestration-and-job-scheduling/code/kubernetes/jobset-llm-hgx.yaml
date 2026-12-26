@@ -1,4 +1,4 @@
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Chapter 11B, "Job Scheduling: Placement, Fair Share, and Preemption"
 # Section: "Gang scheduling and topology-aware placement" > "Placing the job with Kueue"
 # Note: Keeps the chapter's <yy.mm> placeholder. The chapter omits the RDMA devices and shared-memory volume a production job needs.
 
@@ -30,7 +30,8 @@ spec:
             - name: trainer
               image: nvcr.io/nvidia/pytorch:<yy.mm>-py3
               command: ["torchrun", "--nnodes=8", "--nproc_per_node=8",
-                "--rdzv_backend=c10d",
+                "--rdzv_backend=static",
+                "--node-rank=$(JOB_COMPLETION_INDEX)",
                 "--rdzv_endpoint=llm-workers-0-0.llm:29500",
                 "pretrain_gpt.py", "--tensor-model-parallel-size=8",
                 "--pipeline-model-parallel-size=2"]

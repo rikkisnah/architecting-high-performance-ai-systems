@@ -1,4 +1,4 @@
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Chapter 11B, "Job Scheduling: Placement, Fair Share, and Preemption"
 # Section: "Gang scheduling and topology-aware placement" > "Placing the job with Kueue"
 
 apiVersion: kueue.x-k8s.io/v1beta2

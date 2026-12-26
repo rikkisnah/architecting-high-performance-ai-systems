@@ -1,6 +1,13 @@
 # Chapter 11 Worksheet: Cluster Orchestration and Job Scheduling
 
-Work through this after reading the chapter. The exercises use the chapter's example cluster: the `hgx` pool (64 HGX B200 servers with 8 GPUs each, cabled as two scalable units of 32 servers), the `nvl` pool (four GB200 NVL72 racks, each with 18 compute trays of 4 GPUs), the `infer-h100` pool (eight HGX H100 servers), and the `infer-mi300x` pool (eight servers with 8 AMD Instinct MI300X GPUs each). Answers are at the end, hidden by default.
+Chapter 11 comes in two parts: Chapter 11A, *Cluster Orchestration with Slurm and Kubernetes*, and Chapter 11B, *Job Scheduling: Placement, Fair Share, and Preemption*. Work through this after reading both. The exercises use the chapters' example cluster: the `hgx` pool (64 HGX B200 servers with 8 GPUs each, cabled as two scalable units of 32 servers), the `nvl` pool (four GB200 NVL72 racks, each with 18 compute trays of 4 GPUs), the `infer-h100` pool (eight HGX H100 servers), and the `infer-mi300x` pool (eight servers with 8 AMD Instinct MI300X GPUs each). Answers are at the end, hidden by default.
+
+If you have read only one part, these are the items that draw on it:
+
+| Part | Learning objectives | Check your understanding | Worked exercises | Hands-on lab |
+| --- | --- | --- | --- | --- |
+| Chapter 11A | 1 to 4 | 1, 3 to 10 | 1 | Part B steps 1 to 3, Part C step 1 |
+| Chapter 11B | 5 to 7 | 2, 11, 12 | 2 to 5 | Part A, Part B steps 4 and 5, Part C step 2 |
 
 ## Learning objectives
 
@@ -10,7 +17,7 @@ After completing this worksheet you should be able to:
 2. Compare Slurm, Kubernetes with a batch scheduler, and the two Slurm-on-Kubernetes designs, and choose among them for a given workload mix and team.
 3. Read and adapt the Slurm files that describe GPUs, isolate jobs, define partitions, and take unhealthy nodes out of service.
 4. Explain what the NVIDIA and AMD GPU operators install, when DRA is needed, and how MIG and MI300X partitioning differ.
-5. Express a topology requirement for a multi-node job in Slurm (`--switches`, `--segment`) and in Kueue (required-topology and slice annotations).
+5. Express a topology requirement for a multi-node job in Slurm (`--switches` on a tree topology, base blocks on a block topology) and in Kueue (required-topology and slice annotations).
 6. Map one sharing policy (shares, tiers, scavenger work, preemption) onto Slurm, Kueue, and Volcano.
 7. Use wait-time, free-capacity, and fair-share measurements to check a policy, and diagnose a pending job.
 
@@ -36,7 +43,7 @@ After completing this worksheet you should be able to:
 | Cohort | A group of Kueue ClusterQueues that can borrow each other's unused quota. |
 | QOS | A Slurm quality-of-service level that travels with a job and carries a priority, limits, and preemption rules. |
 | Scavenger tier | A lowest-priority tier whose jobs run only on otherwise idle GPUs and are preempted first. |
-| Segment | In Slurm's block topology, a group of nodes that must be placed inside one block. |
+| Base block | The smallest block in Slurm's block topology. In the example cluster, each NVL72 rack of 18 trays is one base block. |
 | ComputeDomain | An NVIDIA DRA object that starts IMEX daemons so pods on different NVL72 trays can reach each other's GPU memory over NVLink. |
 
 ## Check your understanding
@@ -75,9 +82,9 @@ The `hgx` job script asks for eight servers with `--switches=1@2:00:00`.
 
 ### Exercise 3: Spare trays on the NVL72 racks
 
-On the `nvl` pool the job uses 16 trays of four GPUs with `--segment=16`.
+On the `nvl` pool the job asks for 16 trays of four GPUs (`--nodes=16`, `--gpus-per-node=4`), and the partition uses the block topology.
 
-1. Why does a segment of 16 put the whole job inside one rack?
+1. Why does the whole job land inside one rack? Two racks each have eight free trays. Does the job start?
 2. How many trays and GPUs does one such job leave free in its rack?
 3. With one such job in each of the four racks, how many GPUs are left over, and what percentage of the pool is that?
 4. How does the chapter use those leftover trays?
@@ -101,30 +108,61 @@ The partitions charge GPU usage with `TRESBillingWeights` of 2.0 on `hgx` and `d
 
 ## Hands-on lab
 
-The lab has three parts. Part A needs only Python 3. Parts B and C need access to a Slurm cluster and a Kubernetes cluster with GPUs; adapt node and partition names to your own system. Record what you observe; apart from Part A, no expected results are given because they depend on your cluster.
+The lab has three parts. Part A needs only Python 3 and Bash. Parts B and C need access to a Slurm cluster and a Kubernetes cluster with GPUs; adapt node and partition names to your own system. Record what you observe; apart from Part A, no expected results are given because they depend on your cluster.
 
 **Part A: read wait times with `queue_wait.py` (no cluster needed)**
 
-[`code/slurm/queue_wait.py`](code/slurm/queue_wait.py) reads `sacct` records from standard input, one job per line, in the form `Account|AllocTRES|Submit|Start`. Save the practice records below (made up for this worksheet, not taken from a real cluster) as `practice.txt`:
+[`code/slurm/queue_wait.py`](code/slurm/queue_wait.py) runs `sacct` and `squeue` itself, so on a login node you start it with no arguments. To try it without a cluster, put two stand-in commands with those names in an empty folder. They print practice records (made up for this worksheet, not taken from a real cluster) in the form the script asks for, with times in seconds since the epoch. The times are counted back from now, because the script only looks at jobs that started in the last seven days. `ago 300` means 30.0 hours ago.
 
-```text
-experiments|billing=16,cpu=128,gres/gpu=8,mem=1024000M,node=1|2026-11-02T09:00:00|2026-11-02T09:30:00
-experiments|billing=8,cpu=64,gres/gpu=4,mem=512000M,node=1|2026-11-02T10:00:00|2026-11-02T12:00:00
-pretrain|billing=128,cpu=1024,gres/gpu=64,mem=8192000M,node=8|2026-11-01T08:00:00|2026-11-01T20:00:00
-pretrain|billing=128,cpu=1024,gres/gpu=64,mem=8192000M,node=8|2026-11-03T08:00:00|2026-11-03T12:00:00
-pretrain|billing=1024,cpu=8192,gres/gpu=512,mem=65536000M,node=64|2026-11-01T00:00:00|2026-11-03T00:00:00
-experiments|cpu=8,mem=64000M,node=1|2026-11-02T09:00:00|2026-11-02T09:01:00
-batch-infer|billing=2,cpu=32,gres/gpu=2,mem=256000M,node=1|2026-11-02T09:00:00|Unknown
+Save this as `sacct`:
+
+```bash
+#!/bin/bash
+# Practice stand-in for sacct. Prints Account|AllocTRES|Submit|Start,
+# with times in seconds since the epoch, as queue_wait.py asks for them.
+now=$(date +%s)
+ago() { echo $(( now - $1 * 360 )); }    # $1 is in tenths of an hour
+echo "experiments|billing=16,cpu=128,gres/gpu=8,mem=1024000M,node=1|$(ago 300)|$(ago 295)"
+echo "experiments|billing=8,cpu=64,gres/gpu=4,mem=512000M,node=1|$(ago 280)|$(ago 260)"
+echo "experiments|billing=4,cpu=32,gres/gpu=2,mem=256000M,node=1|$(ago 200)|$(ago 190)"
+echo "pretrain|billing=128,cpu=1024,gres/gpu=64,mem=8192000M,node=8|$(ago 600)|$(ago 480)"
+echo "pretrain|billing=128,cpu=1024,gres/gpu=64,mem=8192000M,node=8|$(ago 160)|$(ago 120)"
+echo "pretrain|billing=1024,cpu=8192,gres/gpu:b200=512,mem=65536000M,node=64|$(ago 1000)|$(ago 520)"
+echo "experiments|cpu=8,mem=64000M,node=1|$(ago 300)|$(ago 299)"
+echo "batch-infer|billing=2,cpu=32,gres/gpu=2,mem=256000M,node=1|$(ago 300)|Unknown"
+echo "posttrain|billing=32,cpu=256,gres/gpu=16,mem=2048000M,node=2|$(ago 2000)|$(ago 1950)"
 ```
 
-1. Before running anything, read the script and predict: which of the seven records are skipped and why, which size bucket each remaining job falls into, and the wait in hours of each.
-2. Predict the p50 and p90 the script will print for each account and bucket. Pay attention to how it picks the percentile from a sorted list of only two values.
-3. Run `python3 queue_wait.py < practice.txt` and compare with your prediction.
-4. On a real cluster, the chapter feeds the script with the `sacct` command in its docstring. What does adding `--duplicates` change?
+Save this as `squeue`:
+
+```bash
+#!/bin/bash
+# Practice stand-in for squeue. Prints Account|tres-alloc|EligibleTime|PriorityLong|Reason
+# for pending jobs, with times in seconds since the epoch.
+now=$(date +%s)
+ago() { echo $(( now - $1 * 360 )); }    # $1 is in tenths of an hour
+echo "pretrain|cpu=1024,gres/gpu=64,node=8|$(ago 60)|152340|Resources"
+echo "pretrain|cpu=1024,gres/gpu=64,node=8|$(ago 30)|150210|Priority"
+echo "experiments|cpu=128,gres/gpu=8,node=1|$(ago 100)|0|JobHeldUser"
+echo "batch-infer|cpu=32,gres/gpu=2,node=1|$(ago 10)|900|Dependency"
+echo "batch-infer|cpu=32,gres/gpu=2,node=1|$(ago 20)|880|Priority"
+```
+
+1. Before running anything, read the script and predict which of the nine `sacct` records are skipped and why, which size band each remaining job falls into, and the wait in hours of each.
+2. Predict the p50 and p90 that the script will print for each account and band. Work out which element it takes for p90 from a sorted list of only two or three values.
+3. Predict which of the five pending jobs are counted, and what the `pending` and `oldest_eligible_h` columns will show.
+4. Run the following from the folder that holds the two stand-ins, with the path to your copy of the script, and compare the output with your predictions:
+
+   ```console
+   $ chmod +x sacct squeue
+   $ PATH="$PWD:$PATH" python3 /path/to/queue_wait.py
+   ```
+
+5. The chapter suggests adding `--duplicates` to the script's `sacct` command. What does that change?
 
 **Part B: Slurm checks (cluster needed)**
 
-1. On a compute node, run `slurmd -C` as in [`code/slurm/slurmd-show-hardware.console.txt`](code/slurm/slurmd-show-hardware.console.txt). Compare the sockets, cores, threads, memory, and `Gres` with the node's line in `slurm.conf`.
+1. On a compute node, run `slurmd -C` as in [`code/slurm/slurmd-show-hardware.console.txt`](code/slurm/slurmd-show-hardware.console.txt). Compare the sockets, cores, threads, memory, and `Gres` with the node's line in `slurm.conf`. Then run `slurmd -G` as in [`code/slurm/slurmd-show-gres.console.txt`](code/slurm/slurmd-show-gres.console.txt) and note which cores are nearest each GPU.
 2. Run the isolation test from [`code/slurm/srun-gpu-isolation-test.console.txt`](code/slurm/srun-gpu-isolation-test.console.txt) on a shared node. Count the GPUs it lists.
 3. Read [`code/slurm/10-gpu-health.sh`](code/slurm/10-gpu-health.sh). For one of your node types, write down the expected GPU count and the command the script uses to count uncorrectable errors.
 4. Adapt the domain list at the bottom of [`code/slurm/largest_free.sh`](code/slurm/largest_free.sh) to your own partitions and switch groups, run it, and find the largest job that could start right now inside one network domain.
@@ -160,7 +198,7 @@ Questions to answer in your lab notes:
 9. A device plugin reports only a count; a pod cannot ask for a GPU with at least a given amount of memory or for two partitions of the same physical GPU. DRA publishes devices with attributes and selects them through claims. The example cluster keeps device plugins for GPU allocation everywhere and uses DRA only for ComputeDomains on the NVL72 racks, with the DRA driver's own GPU allocation turned off.
 10. Two schedulers must never place pods on the same GPUs, so each pool gets exactly one. Node taints enforce it: `workload=train` on the training pools and `workload=serve` on the inference pools. Kueue adds the training toleration only to workloads it has admitted; serving pods carry the serve toleration and use Volcano. Kueue does not replace the Kubernetes scheduler: it decides when a workload may start, holding it until there is quota for all of it, then lets the default scheduler place the pods. Volcano is a complete scheduler that replaces the default one for pods that opt in and schedules pods in groups against weighted queues.
 11. Tensor parallelism exchanges data on every layer, so its eight GPUs must share NVLink. Data parallelism all-reduces gradients across the four replicas of each pipeline stage, so those four servers should share a leaf tier. Pipeline parallelism passes only activations between its two stages, which can cross the spine. On `hgx` that means eight whole servers, ideally in one scalable unit and at least in two groups of four that each stay inside one. On `nvl` it means 16 trays in one NVL72 rack, where every kind of parallelism runs over NVLink.
-12. `PriorityWeightQOS` is ten times `PriorityWeightFairshare`, so a job in a higher QOS is always ahead of one in a lower QOS, and fair share only decides the order among jobs in the same tier. To be cheap to preempt, a job must be able to resume: Slurm sends SIGTERM, waits for the grace time, then kills what is left and requeues the job, which restarts from the top of its script. Training jobs save a checkpoint on SIGTERM and reload it; batch inference marks finished shards and skips them. In Kubernetes the kubelet sends SIGTERM and waits `terminationGracePeriodSeconds`, which defaults to only 30 seconds, so preemptible training pods need a longer value.
+12. `PriorityWeightQOS` is ten times `PriorityWeightFairshare`, so a job in a higher QOS is always ahead of one in a lower QOS, and fair share only decides the order among jobs in the same tier. To be cheap to preempt, a job must be able to resume: Slurm sends SIGTERM, waits for the grace time, then kills what is left and requeues the job, which restarts from the top of its script. Training jobs save a checkpoint on SIGTERM and reload it; batch inference renames each shard's output into place only when it is complete, and skips the shards whose output already exists. In Kubernetes the kubelet sends SIGTERM and waits `terminationGracePeriodSeconds`, which defaults to only 30 seconds, so preemptible training pods need a longer value.
 
 ### Exercise 1
 
@@ -174,12 +212,12 @@ Questions to answer in your lab notes:
 
 1. 6 + 5 = 11 free servers. The job does not start, because no single scalable unit has eight free servers and the request asks for all eight under one switch.
 2. It is how long the job is willing to wait for that placement: two hours. Slurm caps the wait at `max_switch_wait`, which is five minutes by default, so the chapter raises it to 7200 seconds. If no scalable unit frees up in time, Slurm places the job wherever it fits.
-3. Yes: one group of four fits in the six free servers of the first unit and the other in the five free servers of the second. Slurm's tree topology cannot express this, but Kueue can, with `podset-slice-required-topology: gpucluster.io/su` and `podset-slice-size: "4"` in place of the required-topology annotation. The chapter adds that the groups line up with pipeline stages only if each pod's node rank equals its pod index, which calls for torchrun's static rendezvous with `--node-rank=$JOB_COMPLETION_INDEX`.
+3. Yes: one group of four fits in the six free servers of the first unit and the other in the five free servers of the second. Slurm's tree topology cannot express this, but Kueue can, with `podset-slice-required-topology: gpucluster.io/su` and `podset-slice-size: "4"` in place of the required-topology annotation. The groups line up with the pipeline stages because each pod uses its Kubernetes completion index as its `torchrun` node rank (`--node-rank=$(JOB_COMPLETION_INDEX)` with the static rendezvous backend), so pods 0 to 3 run one stage and pods 4 to 7 run the other.
 4. 48 + 24 = 72 idle GPUs. The largest single-SU job that can start is 48 GPUs, so the 64-GPU job that asks for one SU waits. If the pattern persists, small jobs are fragmenting the scalable units and a reservation that keeps one unit whole for large jobs is worth considering.
 
 ### Exercise 3
 
-1. A segment must be placed inside one block, and each NVL72 rack is a base block of 18 trays, so 16 trays in one segment all land in the same rack.
+1. Each NVL72 rack is a base block of 18 trays, and Slurm looks for 16 available trays within one base block, so all 16 land in the same rack. With eight free trays in each of two racks, the pool has 64 idle GPUs, but the job waits until one rack has room for all 16 trays.
 2. 18 − 16 = 2 trays, which is 2 × 4 = 8 GPUs.
 3. 4 × 8 = 32 GPUs. 32 ÷ 288 ≈ 11% of the pool.
 4. As spares. When a tray fails, the job restarts on 16 healthy trays in the same rack instead of waiting for a repair, and small debug jobs can borrow the spare trays in the meantime.
@@ -203,10 +241,21 @@ Questions to answer in your lab notes:
 
 Part A:
 
-- Two records are skipped. The CPU-only record has no `gres/gpu` entry, so its GPU count is 0. The `batch-infer` record has a start of `Unknown`, so it never started.
-- `experiments`: both jobs (8 and 4 GPUs) fall in the 1-8 bucket, with waits of 0.5 and 2.0 hours. `pretrain`: the two 64-GPU jobs fall in the 9-64 bucket, with waits of 12.0 and 4.0 hours; the 512-GPU job falls in the 257+ bucket, with a wait of 48.0 hours.
-- The script sorts the waits and takes index `len(w) // 2` for p50 and index `min(len(w) - 1, int(len(w) * 0.9))` for p90. With two values both indexes are 1, so both percentiles are the larger value. It therefore reports p50 and p90 of 2.0 hours for `experiments` 1-8 (2 jobs), 12.0 hours for `pretrain` 9-64 (2 jobs), and 48.0 hours for `pretrain` 257+ (1 job). The lesson: with very few jobs in a bucket, these percentiles lean toward the worst case.
-- `--duplicates` counts every run of a requeued job, not only its last.
+- Three `sacct` records are skipped. The CPU-only record has no GPU entry, so `gpu_band` returns nothing. The `batch-infer` record has a start of `Unknown`, which is not a number, so the job never started. The `posttrain` job started 195 hours ago, which is outside the seven-day window of 168 hours.
+- `experiments`: the three jobs (8, 4, and 2 GPUs) fall in the 1-8 band, with waits of 0.5, 2.0, and 1.0 hours. `pretrain`: the two 64-GPU jobs fall in the 9-64 band, with waits of 12.0 and 4.0 hours. The 512-GPU record has no `gres/gpu` total, only `gres/gpu:b200=512`, so the function adds up the typed counts and puts it in the 257+ band, with a wait of 48.0 hours.
+- p50 is the median: 1.0 for `experiments` 1-8, (4.0 + 12.0) / 2 = 8.0 for `pretrain` 9-64, and 48.0 for `pretrain` 257+. For p90 the script takes the element at index `ceil(0.9 * n) - 1` of the sorted list. With three values that is index 2, and with two values index 1, so p90 is the largest value in both: 2.0 and 12.0. The lesson: with very few jobs in a band, p90 is simply the worst case.
+- Three of the five pending jobs are counted. The held `experiments` job has a priority of 0 and the reason `JobHeldUser`, and one `batch-infer` job waits for a dependency. Neither is waiting for the scheduler. That leaves two `pretrain` jobs in the 9-64 band, the older eligible for 6.0 hours, and one `batch-infer` job in the 1-8 band, eligible for 2.0 hours. No `batch-infer` job started, so its p50 and p90 are dashes.
+- The script prints:
+
+  ```text
+  account GPUs started p50_h p90_h pending oldest_eligible_h
+  batch-infer 1-8 0 - - 1 2.0
+  experiments 1-8 3 1.0 2.0 0 -
+  pretrain 9-64 2 8.0 12.0 2 6.0
+  pretrain 257+ 1 48.0 48.0 0 -
+  ```
+
+- `--duplicates` counts every run of a requeued job separately, not only its last.
 
 Parts B and C depend on your cluster. Check your reasoning against the chapter:
 

@@ -1,5 +1,5 @@
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
-# Section: "Sharing the cluster: quotas, fair share, and preemption" > "The same policy in Kueue and Volcano"
+# Chapter 11B, "Job Scheduling: Placement, Fair Share, and Preemption"
+# Section: "Sharing the cluster" > "The same policy in Kueue and Volcano"
 
 while IFS=: read -r ns cq weight; do
   kubectl apply -f - <<YAML

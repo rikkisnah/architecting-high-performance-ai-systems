@@ -1,41 +1,74 @@
 #!/usr/bin/env python3
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
-# Section: "Sharing the cluster: quotas, fair share, and preemption" > "Measuring whether the policy works"
-"""Queue wait by kind of work (account) and job size.
+# Chapter 11B, "Job Scheduling: Placement, Fair Share, and Preemption"
+# Section: "Measuring and debugging the queue" > "Measuring whether the policy works"
+# Note: The chapter prints this script in five parts. This is the complete file.
+"""Run ./queue_wait.py from a Slurm login node."""
+import os
+import subprocess
+from collections import defaultdict
+from math import ceil
+from statistics import median
+from time import time
 
-sacct -a -X -n -P -S now-7days -E now \
-      --format=Account,AllocTRES,Submit,Start | ./queue_wait.py
-"""
-import sys
-from datetime import datetime
+BANDS = ((8, "1-8"), (64, "9-64"), (256, "65-256"),
+         (float("inf"), "257+"))
 
-BUCKETS = [(1, 8, "1-8"), (9, 64, "9-64"), (65, 256, "65-256"),
-           (257, 10**9, "257+")]
+def rows(*command):
+    env = dict(os.environ, SLURM_TIME_FORMAT="%s", TZ="UTC")
+    output = subprocess.check_output(command, text=True, env=env)
+    for line in output.splitlines():
+        yield [field.strip() for field in line.split("|")]
 
-def gpus(tres):
+def gpu_band(tres):
+    typed = 0
     for item in tres.split(","):
-        key, _, val = item.partition("=")
+        key, _, value = item.partition("=")
         if key == "gres/gpu":
-            return int(val)
-    return 0
+            count = int(value)
+            break
+        if key.startswith("gres/gpu:"):
+            typed += int(value)
+    else:
+        count = typed
+    if count:
+        return next(label for limit, label in BANDS if count <= limit)
 
-waits = {}
-for line in sys.stdin:
-    acct, tres, submit, start = line.rstrip("\n").split("|")
-    n = gpus(tres)
-    if n == 0 or start in ("", "None", "Unknown"):
-        continue                    # CPU-only, or never started
-    iso = datetime.fromisoformat
-    hours = (iso(start) - iso(submit)).total_seconds() / 3600
-    b = next(i for i, (lo, hi, _) in enumerate(BUCKETS)
-             if lo <= n <= hi)
-    waits.setdefault((acct, b), []).append(hours)
+waits = defaultdict(list)
+end = int(time())
+week_ago = end - 7 * 86400
+for acct, tres, submit, start in rows(
+        "sacct", "-aXnP", "-S", "now-7days", "-E", "now",
+        "--format=Account,AllocTRES,Submit,Start"):
+    band = gpu_band(tres)
+    if band and submit.isdigit() and start.isdigit():
+        submitted, began = int(submit), int(start)
+        if 0 < submitted <= began and week_ago <= began <= end:
+            waits[acct, band].append((began - submitted) / 3600)
 
-print(f"{'account':<12} {'GPUs':>7} {'jobs':>5}"
-      f" {'p50 h':>6} {'p90 h':>6}")
-for (acct, b), w in sorted(waits.items()):
-    w.sort()
-    p50 = w[len(w) // 2]
-    p90 = w[min(len(w) - 1, int(len(w) * 0.9))]
-    print(f"{acct:<12} {BUCKETS[b][2]:>7} {len(w):>5}"
-          f" {p50:>6.1f} {p90:>6.1f}")
+pending = defaultdict(list)
+fields = ("Account:0|,tres-alloc:0|,EligibleTime:0|,"
+          "PriorityLong:0|,Reason:0")
+blocked = {"Dependency", "DependencyNeverSatisfied", "BeginTime",
+           "JobHeldAdmin", "JobHeldUser"}
+for acct, tres, eligible, priority, reason in rows(
+        "squeue", "-a", "-h", "--array", "-t", "PENDING", "-O", fields):
+    band = gpu_band(tres)
+    if band and priority != "0" and reason not in blocked:
+        if eligible.isdigit() and 0 < int(eligible) <= time():
+            pending[acct, band].append(int(eligible))
+
+now = time()
+print("account GPUs started p50_h p90_h pending oldest_eligible_h")
+accounts = {acct for acct, band in waits.keys() | pending.keys()}
+for acct in sorted(accounts):
+    for _, band in BANDS:
+        started = sorted(waits.get((acct, band), []))
+        queued = pending.get((acct, band), [])
+        if not (started or queued):
+            continue
+        p50 = p90 = "-"
+        if started:
+            p50 = f"{median(started):.1f}"
+            p90 = f"{started[ceil(0.9 * len(started)) - 1]:.1f}"
+        age = f"{(now - min(queued)) / 3600:.1f}" if queued else "-"
+        print(acct, band, len(started), p50, p90, len(queued), age)

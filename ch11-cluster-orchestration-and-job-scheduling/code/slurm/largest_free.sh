@@ -1,6 +1,6 @@
 #!/bin/bash
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
-# Section: "Sharing the cluster: quotas, fair share, and preemption" > "Measuring whether the policy works"
+# Chapter 11B, "Job Scheduling: Placement, Fair Share, and Preemption"
+# Section: "Measuring and debugging the queue" > "Measuring whether the policy works"
 # largest_free.sh: idle nodes in each network domain
 idle_in() {    # partition, hostlist -> idle nodes in both
   comm -12 <(sinfo -h -N -p "$1" -t idle -o %N | sort -u) \

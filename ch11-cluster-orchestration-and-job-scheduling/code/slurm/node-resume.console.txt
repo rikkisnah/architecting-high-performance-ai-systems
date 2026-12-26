@@ -1,0 +1,6 @@
+# Chapter 11A, "Cluster Orchestration with Slurm and Kubernetes"
+# Section: "Slurm for GPU clusters" > "Keeping bad nodes out of the queue"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+
+$ scontrol update NodeName=hgx-017 State=RESUME

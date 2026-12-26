@@ -1,0 +1,7 @@
+# Chapter 11A, "Cluster Orchestration with Slurm and Kubernetes"
+# Section: "Kubernetes and the GPU operators" > "Installing the operators"
+# Console transcript from the chapter. Lines that start with $ are commands;
+# any other lines are continuation lines or the sample output shown in the chapter.
+# Note: Example only. The chapter applies the real taints in taint-pools.console.txt.
+
+$ kubectl taint nodes hgx-001 workload=train:NoSchedule

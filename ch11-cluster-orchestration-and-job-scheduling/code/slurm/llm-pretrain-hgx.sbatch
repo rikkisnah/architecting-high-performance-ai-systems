@@ -1,8 +1,9 @@
 #!/bin/bash
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Chapter 11B, "Job Scheduling: Placement, Fair Share, and Preemption"
 # Section: "Gang scheduling and topology-aware placement" > "Placing the job with Slurm"
 # Note: Not runnable as is: keeps the chapter's <yy.mm> and <other flags from Chapter 8> placeholders.
 #SBATCH --job-name=llm-pretrain
+#SBATCH --account=pretrain
 #SBATCH --partition=hgx
 #SBATCH --nodes=8
 #SBATCH --ntasks-per-node=1

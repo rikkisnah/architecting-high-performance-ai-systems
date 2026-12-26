@@ -1,4 +1,4 @@
-# Chapter 11, "Cluster Orchestration and Job Scheduling"
+# Chapter 11A, "Cluster Orchestration with Slurm and Kubernetes"
 # Section: "Slurm for GPU clusters" > "Keeping bad nodes out of the queue"
 # Note: Fragment: one of five parts of the same slurm.conf.
 
