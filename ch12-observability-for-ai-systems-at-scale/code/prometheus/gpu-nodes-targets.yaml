@@ -1,0 +1,6 @@
+#ai-assisted with OCA/OpenAI Model with human supervision
+# /etc/prometheus/targets/gpu-nodes.yaml: generate this file from your inventory.
+- targets: ["node-17:9400"]
+  labels:
+    rack: r07
+    zone: hall-2

@@ -1,0 +1,15 @@
+#ai-assisted with OCA/OpenAI Model with human supervision
+# /etc/prometheus/rules/gpu.yaml
+# Metric names are those of DCGM Exporter up to 4.8. From 4.9.0, use
+# DCGM_FI_DEV_SM_CLOCK_HERTZ; the ratio in the rule stays the same.
+groups:
+  - name: gpu-health
+    rules:
+      - alert: GpuClockBelowPeers
+        expr: DCGM_FI_DEV_SM_CLOCK < 0.9 * scalar(quantile(0.5, DCGM_FI_DEV_SM_CLOCK))
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "SM clock on {{ $labels.hostname }} GPU {{ $labels.gpu }} is 10 percent below the fleet median"
+          runbook: "https://github.com/rikkisnah/architecting-high-performance-ai-systems/blob/main/ch12-observability-for-ai-systems-at-scale/code/runbooks/gpu-clock-below-peers.yaml"

@@ -1,0 +1,26 @@
+#ai-assisted with OCA/OpenAI Model with human supervision
+# Runbook for the first story of Chapter 12. Written for the engineer on call
+# and for an AI agent: exact commands, explicit thresholds, and a list of the
+# actions that need a person's approval. ${hostname} comes from the alert's labels.
+alert: GpuClockBelowPeers
+trigger: SM clock more than 10 percent below the fleet median for 10 minutes
+first_five_minutes:
+  - run: nvidia-smi -q -d PERFORMANCE          # read the clock event reasons
+    read_only: true
+  - run: ipmitool -I lanplus -H ${hostname}-bmc -U admin -E sdr type Fan
+    read_only: true
+  - run: ipmitool -I lanplus -H ${hostname}-bmc -U admin -E sdr type Temperature
+    read_only: true
+  - compare: the GPU with the other GPUs on the same node and rack
+interpretation:
+  - if: SW Power Cap or Applications Clocks Setting is active
+    then: confirm the limit is intended; no fault
+  - if: a thermal slowdown reason is active on every GPU of one node
+    then: suspect the node's fans or airflow; read the BMC event log
+  - if: every node of one rack is affected
+    then: suspect rack cooling or power; escalate to facilities
+  - if: HW Power Brake Slowdown is active
+    then: suspect a power supply or power shelf
+evidence_to_save: [kernel log, nvidia-smi -q, BMC fan and inlet readings, BMC event log, GPU UUID]
+back_in_service_when: clocks match peers under load and a real job passes
+needs_human_approval: [drain, reset, return to service]

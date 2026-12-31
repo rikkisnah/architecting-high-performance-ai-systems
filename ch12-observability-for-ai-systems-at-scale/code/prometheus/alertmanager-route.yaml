@@ -1,0 +1,7 @@
+#ai-assisted with OCA/OpenAI Model with human supervision
+# /etc/alertmanager/alertmanager.yml (route section)
+route:
+  receiver: gpu-oncall
+  group_by: [alertname, rack]
+  group_wait: 30s
+  group_interval: 5m

@@ -1,0 +1,14 @@
+#ai-assisted with OCA/OpenAI Model with human supervision
+# gpu-memory-policy.yaml: the memory error policy from the chapter.
+# The numbers under warn_and_watch are examples. Replace them with your fleet's.
+return_to_vendor:            # vendor rule: open an RMA case
+  - remapping_failure_occurred: true
+    confirmed_by: vendor field diagnostic
+quarantine_and_diagnose:     # stop work, then decide
+  - xid: [48, 64, 95]
+  - remap_pending_after_reset: true
+  - uncorrectable_error_repeats_after_reset: true
+warn_and_watch:              # our fleet's own numbers
+  - corrected_errors_per_day_above: 4     # our 99th percentile
+    for_days: 3
+  - remapped_rows_total_above: 8

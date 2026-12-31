@@ -1,0 +1,25 @@
+#ai-assisted with OCA/OpenAI Model with human supervision
+# Runbook for the second story of Chapter 12: a job dies and every rank
+# reports a collective timeout. ${job} comes from the alert's labels.
+alert: JobCrashCollectiveTimeout
+trigger: a multi-node job fails and its ranks report a collective or watchdog timeout
+first_five_minutes:
+  - run: srun --jobid=${job} --ntasks-per-node=1 bash -c 'journalctl -k -o short-iso-precise --utc --since "-30 min" > /shared/fr/${job}/kernel-$(hostname).log'
+    read_only: true          # copies logs, changes no node state
+  - run: torchfrtrace --prefix "nccl_trace_rank_" /shared/fr/${job}/
+    read_only: true
+  - compute: node position = missing rank divided by GPUs per node, plus one; local GPU = the remainder
+  - run: scontrol show hostnames $(sacct -j ${job} -X -n -o nodelist)
+    read_only: true
+  - run: python3 merge_timeline.py with the kernel log of that node, the syslog of its leaf switch, and the rank's NCCL log
+    read_only: true
+interpretation:
+  - if: the earliest event is an Xid on the GPU
+    then: suspect the GPU or its PCIe path; follow the Xid runbook
+  - if: the earliest event is a link down on the NIC or the switch port
+    then: suspect the transceiver, cable, or port; check both ends
+  - if: there is no hardware event before the stall
+    then: suspect software; take a stack dump of the rank
+evidence_to_save: [Flight Recorder dumps, kernel logs of all nodes, switch syslog, NCCL logs, job script]
+back_in_service_when: the failed part is replaced, the node passes the pre-job check and an all_reduce_perf run that matches the baseline
+needs_human_approval: [drain, job restart on a different node list, return to service]
